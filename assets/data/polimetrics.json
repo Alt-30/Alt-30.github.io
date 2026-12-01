@@ -3,6 +3,13 @@
   "tagline": "Evidence over Ideology. Data-driven insights on current policy issues.",
   "posts": [
     {
+      "title": "What a Tax-Exempt Church Does for the Neighborhood Around It",
+      "link": "https://polimetrics.substack.com/p/what-a-new-mormon-temple-does-to",
+      "date": "2026-11-25",
+      "excerpt": "Home values and the tax base go up, poverty doesn’t move, and the lowest-income families closest to the temple might leave.",
+      "image": "https://substackcdn.com/image/fetch/$s_!R43v!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F096cde32-3ba4-4326-8e07-5210fbf7f80c_1220x878.png"
+    },
+    {
       "title": "What ICE’s Agreements with Mesa, Arizona Say",
       "link": "https://polimetrics.substack.com/p/what-mesa-arizonas-agreements-with",
       "date": "2026-11-19",
@@ -78,15 +85,8 @@
       "date": "2026-10-18",
       "excerpt": "What Mesa Public Schools' $449 million bond would build at each school, and what it would add to a property tax bill",
       "image": "https://api.substack.com/feed/podcast/221064009/a6ffd5b072e14e537cd669e3e9aa18fe.mp3"
-    },
-    {
-      "title": "How Local Governments Spend Their Money",
-      "link": "https://polimetrics.substack.com/p/how-local-governments-spend-their-b92",
-      "date": "2026-10-14",
-      "excerpt": "Where $2.3 trillion goes, from school districts and city water systems to county jails and hospital districts",
-      "image": "https://api.substack.com/feed/podcast/220310891/697e73f7951906c185e465f096bbc83c.mp3"
     }
   ],
   "url": "https://polimetrics.substack.com",
-  "updated": "2026-11-24T01:32:07Z"
+  "updated": "2026-12-01T04:33:15Z"
 }
