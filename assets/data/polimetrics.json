@@ -3,6 +3,27 @@
   "tagline": "Evidence over Ideology. Data-driven insights on current policy issues.",
   "posts": [
     {
+      "title": "What Happened When States Lost Their SNAP Work Requirement Waivers",
+      "link": "https://polimetrics.substack.com/p/what-happened-when-states-lost-their",
+      "date": "2026-12-07",
+      "excerpt": "The Big Beautiful Bill took away most of the waivers states used to pause SNAP’s time limit, and the states that never used them in the first place are where SNAP fell...",
+      "image": "https://substackcdn.com/image/fetch/$s_!NVH4!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F02a85046-8fc9-4818-a100-0b5fde80b8ba_1220x826.png"
+    },
+    {
+      "title": "SNAP Lost 5.8 Million People After the Big Beautiful Bill",
+      "link": "https://polimetrics.substack.com/p/snap-lost-58-million-people-after",
+      "date": "2026-12-04",
+      "excerpt": "A state-by-state look at SNAP enrollment since the BBB's work requirements and eligibility cuts, and why the biggest drops came in states the new rules barely touched",
+      "image": "https://substackcdn.com/image/fetch/$s_!NCHL!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6428198b-2a70-4217-9208-97f47f10bdb8_1220x1034.png"
+    },
+    {
+      "title": "What It Looks Like When a Tax Break Reaches the People Who Already Live There",
+      "link": "https://polimetrics.substack.com/p/what-it-looks-like-when-a-tax-break",
+      "date": "2026-12-01",
+      "excerpt": "Temples raised the tax base around them and left poverty where it was. Three other places where a tax break or a tax-exempt institution did reach the neighbors.",
+      "image": "https://substackcdn.com/image/fetch/$s_!PjJe!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3b3e4b82-990a-4039-9cbb-5475161dbe54_1220x364.png"
+    },
+    {
       "title": "What a Tax-Exempt Church Does for the Neighborhood Around It",
       "link": "https://polimetrics.substack.com/p/what-a-new-mormon-temple-does-to",
       "date": "2026-11-25",
@@ -64,29 +85,8 @@
       "date": "2026-10-23",
       "excerpt": "Arizona went to a single 2.5% income tax rate in 2023. Three years of data show where the replacement money came from, and who ended up paying it.",
       "image": "https://api.substack.com/feed/podcast/221727419/a5a9b495fcbc71f902b7f034f9b66f8a.mp3"
-    },
-    {
-      "title": "What Arizona’s Flat Income Tax Did to the State Budget",
-      "link": "https://polimetrics.substack.com/p/what-arizonas-flat-income-tax-did",
-      "date": "2026-10-22",
-      "excerpt": "Arizona moved every taxpayer to a 2.5% income tax rate in 2023. Its revenue, its tax mix and its budget all changed in ways other states weighing a flat tax might want...",
-      "image": "https://substackcdn.com/image/fetch/$s_!v0-B!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F03c50907-afc1-44a3-84ea-23cc955553dc_1220x808.png"
-    },
-    {
-      "title": "What Prop 419 Would Fund at Every Mesa Public School",
-      "link": "https://polimetrics.substack.com/p/what-prop-419-would-fund-at-every",
-      "date": "2026-10-19",
-      "excerpt": "Mesa Public Schools’ $449 million bond, mapped school by school, with what it would cost on a property tax bill",
-      "image": "https://substackcdn.com/image/fetch/$s_!0-fG!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9f53383e-6042-42d6-8084-9b2b677fccda_1220x1304.png"
-    },
-    {
-      "title": "Prop 419 in Mesa, AZ",
-      "link": "https://polimetrics.substack.com/p/prop-419-in-mesa-az",
-      "date": "2026-10-18",
-      "excerpt": "What Mesa Public Schools' $449 million bond would build at each school, and what it would add to a property tax bill",
-      "image": "https://api.substack.com/feed/podcast/221064009/a6ffd5b072e14e537cd669e3e9aa18fe.mp3"
     }
   ],
   "url": "https://polimetrics.substack.com",
-  "updated": "2026-12-01T04:33:15Z"
+  "updated": "2026-12-08T03:25:01Z"
 }
