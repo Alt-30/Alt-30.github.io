@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Thatcher data portal: how it grows</title><meta name="description" content="What the portal shows today and how it improves."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;650&display=swap" rel="stylesheet"><style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:light;--bg:#fff;--alt:#f5f5f7;--surface:#fff;--text:#1d1d1f;--text2:#5f5f65;--rule:#dcdce1;--accent:#0b62c4;--s-muted:#9a9aa3;
+--ff:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{font-family:var(--ff);font-size:16px;line-height:1.55;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.notice{background:#1d1d1f;color:#f5f5f7;font-size:.84rem}.notice .wrap{padding-top:9px;padding-bottom:9px}.notice a{color:#8fc3ff}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:26px;align-items:center;height:52px;overflow-x:auto;white-space:nowrap}
+nav b{font-weight:650;margin-right:auto;padding-right:12px}nav a{font-size:.88rem;color:var(--text);text-decoration:none}nav a:hover{color:var(--accent)}
+header{background:linear-gradient(180deg,var(--deep),var(--mid));color:#fff;padding:64px 0 52px}header .sub{color:rgba(255,255,255,.88)}
+.hero{position:relative;background:radial-gradient(620px 300px at 78% 62%,color-mix(in srgb,var(--glow) 62%,transparent),transparent 70%),linear-gradient(180deg,var(--deep),var(--mid) 88%);padding:74px 0 56px;color:#fff;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:172px;background:var(--wash)}
+.hero .ridge{position:absolute;left:0;right:0;bottom:170px;width:100%;height:230px}.hero .wrap{position:relative;z-index:1}
+.hero .sub{color:rgba(255,255,255,.88)}.hero .stamp{color:rgba(255,255,255,.78)}.hero .tiles{margin-top:128px;color:var(--text)}
+.hero .tile{box-shadow:0 10px 34px rgba(0,0,0,.13);display:flex;flex-direction:column}
+.spark{height:36px;width:122px;margin-top:auto;padding-top:0}.tile .spark{margin-top:14px}.spark polyline{fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.spark .ref{stroke:var(--s-muted);stroke-width:1.5}.spark circle{fill:var(--s1);stroke:#fff;stroke-width:2}
+.hundred{background:var(--wash);border-radius:20px;padding:28px;margin-top:32px}.strip{display:flex;gap:2px;height:28px;margin:16px 0 14px}.strip i{border-radius:4px}
+.hundred ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 24px;font-size:.95rem}.hundred li{display:flex;align-items:baseline}.hundred li i{flex:none;display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}.hundred li b{font-weight:650;flex:none;display:inline-block;min-width:34px}
+h1{font-size:clamp(2.3rem,5.6vw,3.9rem);line-height:1.05;letter-spacing:-.025em;font-weight:650}
+.sub{font-size:clamp(1.05rem,2vw,1.28rem);color:var(--text2);max-width:660px;margin-top:16px;line-height:1.45}
+.stamp{margin-top:14px;font-size:.88rem;color:var(--text2)}
+section{padding:60px 0;border-top:1px solid var(--rule)}header+section{border-top:0}
+h2{font-size:clamp(1.65rem,3.3vw,2.35rem);letter-spacing:-.02em;line-height:1.15;font-weight:650}
+h2+p{color:var(--text2);max-width:680px;margin-top:10px;font-size:1.05rem}
+h3{font-size:1.14rem;letter-spacing:-.01em;line-height:1.3;font-weight:650}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.tile{background:#fff;border-radius:16px;padding:20px 20px 18px}.tile span{display:block;font-size:.86rem;color:var(--text2)}
+.tile b{display:block;font-size:2.1rem;letter-spacing:-.025em;font-weight:650;line-height:1.2;margin:4px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:30px}
+.two ul{list-style:none;margin-top:12px}.two li{padding:12px 0;border-top:1px solid var(--rule)}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 40px;margin-top:36px}.wide{grid-column:1/-1}
+figure{min-width:0}figure .d{color:var(--text2);font-size:.92rem;margin:3px 0 12px}
+.plot{width:100%;min-height:120px}.plot svg{display:block;max-width:100%}
+.lg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.84rem;color:var(--text2);margin-bottom:6px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}.lg i.ln{height:3px;width:16px;vertical-align:4px}
+.tk{font-size:11.5px;fill:var(--text2);font-variant-numeric:tabular-nums}.lb{font-size:12.5px;font-weight:650;fill:var(--text)}.lb2{font-size:11.5px;fill:var(--text2)}.rw{font-size:12.5px;fill:var(--text)}
+.grid{stroke:#ececef}.axis{stroke:#c9c9cf}.ref{stroke:#5f5f65;stroke-width:1.5;stroke-dasharray:6 4}.cross{stroke:#8a8a92}
+.mk.on{filter:brightness(1.12)}rect:focus,rect:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.means{border-left:3px solid var(--s1);padding:2px 0 2px 14px;margin-top:12px;font-size:.95rem}
+.src{font-size:.8rem;color:var(--text2);margin-top:10px}
+details{margin-top:8px;font-size:.86rem}summary{cursor:pointer;color:var(--accent)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:10px;font-size:.88rem}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;vertical-align:top}
+th:first-child,td:first-child{text-align:left;padding-left:0}th{font-weight:600;color:var(--text2);font-size:.8rem}td.l,th.l{text-align:left}
+td small{color:var(--text2);font-size:.76rem;white-space:nowrap}
+button{font:inherit;font-size:.82rem;border:1px solid var(--rule);background:#fff;color:var(--text);border-radius:980px;padding:5px 13px;cursor:pointer;margin-top:10px}button:hover{border-color:var(--accent);color:var(--accent)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}.fact{background:var(--wash);border-radius:14px;padding:18px}.fact p{font-size:.95rem}
+.alt{background:var(--wash)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}.card{background:#fff;border-radius:16px;padding:24px;border:1px solid var(--rule)}.card p{color:var(--text2);margin-top:8px;font-size:.96rem}.card ul{margin:12px 0 0 18px;font-size:.94rem}.card li{margin:5px 0}
+.steps{margin-top:26px}.step{display:grid;grid-template-columns:150px 1fr 260px;gap:28px;padding:22px 0;border-top:1px solid var(--rule)}.step b{font-weight:650}.step .need{font-size:.9rem;color:var(--text2)}
+footer{padding:36px 0 56px;border-top:1px solid var(--rule);font-size:.86rem;color:var(--text2)}footer p{max-width:760px;margin-bottom:8px}
+.tip{position:fixed;z-index:20;background:#1d1d1f;color:#fff;border-radius:10px;padding:9px 12px;font-size:12.5px;pointer-events:none;box-shadow:0 6px 22px rgba(0,0,0,.2);max-width:260px}
+.tip-t{color:#c4c4ca;margin-bottom:3px}.tip-r{display:flex;gap:7px;align-items:center}.tip-r i{width:12px;height:3px;border-radius:2px;flex:none}.tip-r span{color:#c4c4ca}
+@media(max-width:820px){.tiles{grid-template-columns:1fr 1fr}.two,.charts,.facts,.cards{grid-template-columns:minmax(0,1fr)}.two{gap:28px}.hundred ul{grid-template-columns:1fr 1fr}.hundred{padding:20px}.hero .tiles{margin-top:72px}.step{grid-template-columns:1fr;gap:6px}header{padding:42px 0 34px}section{padding:44px 0}.tile b{font-size:1.65rem}.tile{padding:16px}}
+@media print{nav,button,.notice a{display:none}section{padding:22px 0;break-inside:auto}figure{break-inside:avoid}}
+:root{--deep:#0c3a35;--mid:#17564e;--glow:#e9b872;--accent:#00695e;--wash:#eef5f3;--s1:#00897b;--s2:#e0692b;--s3:#6a4ce2;--s4:#e8a200;--s5:#d9508c;}</style></head><body><div class="notice"><div class="wrap">A proposal from Alt30. The Town of Thatcher has not requested or reviewed it. <a href="index.html">Open the sample portal</a></div></div>
+<header><div class="wrap"><h1>How the Thatcher portal grows</h1><p class="sub">We are a fractional business intelligence team for towns. We help you build a public data portal, keep it current, and make it more useful every month, without adding a position.</p></div></header>
+<section><div class="wrap"><h2>What the sample already shows</h2><p>We built it from public records alone, with nothing from the Town. Three things stood out.</p>
+<div class="cards"><div class="card"><h3>Sales tax is ahead of plan</h3><p>Collections are 27% above last year after 5 months. The last three years finished 21% to 28% above budget. The figures are in your monthly statements. The portal makes the trend visible.</p></div>
+<div class="card"><h3>Home approvals have slowed</h3><p>21 homes approved through October, compared with 39 a year earlier. Last year was unusually busy, and your own permit records could show what is still in the pipeline.</p></div>
+<div class="card"><h3>Some of the best data is yours</h3><p>Federal data stops at the county for jobs and unemployment. Permits, business licenses and electric accounts would show what is happening inside Thatcher itself.</p></div></div></div></section>
+<section class="alt"><div class="wrap"><h2>What gets better with the Town's own data</h2><p>The left column is live in the sample. The right column is what we would add with you.</p>
+<div class="scroll"><table><thead><tr><th>Topic</th><th class="l">Today, from public records</th><th class="l">With Town data</th></tr></thead><tbody>
+<tr><td>Sales tax</td><td class="l">Total collected each month</td><td class="l">Which kinds of business it comes from, and how much is one-time construction</td></tr>
+<tr><td>Budget</td><td class="l">The adopted yearly budget, by department</td><td class="l">Spending against budget by department, each month</td></tr>
+<tr><td>Building permits</td><td class="l">New homes approved</td><td class="l">All permits, including commercial, with value and days to approve</td></tr>
+<tr><td>Electric utility</td><td class="l">Yearly budget</td><td class="l">Accounts, usage and the cost of power by month</td></tr>
+<tr><td>Local business</td><td class="l">County employer counts</td><td class="l">New and renewed business licenses in Town limits</td></tr>
+<tr><td>Streets and projects</td><td class="l">Yearly budget</td><td class="l">A project list with status, cost and expected finish</td></tr></tbody></table></div></div></section>
+<section><div class="wrap"><h2>Easy to change</h2><p>A new report starts with a spreadsheet your systems already export. No new software for your staff to learn.</p>
+<div class="cards"><div class="card"><h3>Send the file</h3><p>Excel or CSV works, title rows and all. We turn it into a chart in the portal's style, with a table and a download.</p></div>
+<div class="card"><h3>We check it</h3><p>Totals are compared with the file's own. Columns that look like names, addresses or account numbers are left out before anything is charted.</p></div>
+<div class="card"><h3>Next month, send the new one</h3><p>The report keeps its settings. If an earlier figure changed, we ask you about it before it goes public. Past versions are kept.</p></div></div></div></section>
+<section class="alt"><div class="wrap"><h2>How it improves over time</h2><p>You choose the order. Nothing about the Town is added to the public portal until your staff has reviewed it.</p>
+<div class="steps"><div class="step"><b>Launch</b><div>We correct and approve the sample together, add the Town's name and look, and put it on an address you choose.</div><div class="need"><b>From the Town:</b> one review meeting and a staff contact</div></div>
+<div class="step"><b>First three months</b><div>We connect the monthly financial report and permit records, so the portal updates on a set schedule. Each update comes with a one-page summary for council.</div><div class="need"><b>From the Town:</b> the exports your systems already produce</div></div>
+<div class="step"><b>Three to six months</b><div>We add the topics residents and council ask about most, such as electric service, business licenses and street projects.</div><div class="need"><b>From the Town:</b> your list of common questions</div></div>
+<div class="step"><b>Every quarter after</b><div>We review what people used, retire what they did not, and agree on the next improvement. Each year we refresh the budget and Census figures.</div><div class="need"><b>From the Town:</b> one hour a quarter</div></div></div></div></section>
+<section><div class="wrap"><h2>Ways to work with us</h2><p>Start with the portal. Add support only if it is useful.</p>
+<div class="cards"><div class="card"><h3>Data portal</h3><p>For a town that wants its numbers in one public place.</p><ul><li>Build, hosting and scheduled updates</li><li>Every figure sourced and checked</li><li>Corrections and small changes included</li></ul></div>
+<div class="card"><h3>Portal and reporting</h3><p>For a manager who also reports to council, residents or lenders.</p><ul><li>Everything in the portal</li><li>A council-ready summary each month</li><li>Figures for grants and budget questions</li><li>A quarterly review call</li></ul></div>
+<div class="card"><h3>Behind-the-scenes support</h3><p>For finance, business and data teams that are small or between hires.</p><ul><li>Recurring reports prepared with your staff</li><li>Written steps for each report, kept up to date</li><li>Reporting continues when someone leaves</li><li>A faster start for the person who replaces them</li></ul></div></div>
+<p style="margin-top:24px;max-width:740px">Your staff stays in charge. We do not approve payments, sign for the Town or act as its auditor.</p></div></section>
+<section class="alt"><div class="wrap"><h2>What stays true</h2><div class="cards"><div class="card"><h3>The Town owns it</h3><p>Your data and the portal's content belong to you. If we stop working together, you keep a full copy.</p></div><div class="card"><h3>No personal information</h3><p>The portal shows totals only. We do not need resident names, account numbers or payment records.</p></div><div class="card"><h3>Limits are shown</h3><p>Early, estimated or unaudited figures are labeled that way. Corrections are made in the open.</p></div></div></div></section>
+<section><div class="wrap"><h2>A first step</h2><p>A 20-minute call to walk through the sample. Tell us what is wrong, what is missing and what your council asks about. If it is worth doing, we will send a written scope and a fixed price before any work starts.</p><p style="margin-top:18px;font-size:1.1rem"><a href="mailto:hello@alt-30.com?subject=Thatcher%20data%20portal">hello@alt-30.com</a></p></div></section>
+<footer><div class="wrap"><p>Alt30 is an independent research firm. Figures on this page come from the sample portal, which lists every source.</p></div></footer>
+</body></html>
