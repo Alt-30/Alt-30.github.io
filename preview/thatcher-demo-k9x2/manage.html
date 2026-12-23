@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Thatcher portal demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;650&display=swap" rel="stylesheet">
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:light;--bg:#fff;--alt:#f5f5f7;--surface:#fff;--text:#1d1d1f;--text2:#5f5f65;--rule:#dcdce1;--accent:#0b62c4;--s-muted:#9a9aa3;
+--ff:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{font-family:var(--ff);font-size:16px;line-height:1.55;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.notice{background:#1d1d1f;color:#f5f5f7;font-size:.84rem}.notice .wrap{padding-top:9px;padding-bottom:9px}.notice a{color:#8fc3ff}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:26px;align-items:center;height:52px;overflow-x:auto;white-space:nowrap}
+nav b{font-weight:650;margin-right:auto;padding-right:12px}nav a{font-size:.88rem;color:var(--text);text-decoration:none}nav a:hover{color:var(--accent)}
+header{background:linear-gradient(180deg,var(--deep),var(--mid));color:#fff;padding:64px 0 52px}header .sub{color:rgba(255,255,255,.88)}
+.hero{position:relative;background:radial-gradient(620px 300px at 78% 62%,color-mix(in srgb,var(--glow) 62%,transparent),transparent 70%),linear-gradient(180deg,var(--deep),var(--mid) 88%);padding:74px 0 56px;color:#fff;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:172px;background:var(--wash)}
+.hero .ridge{position:absolute;left:0;right:0;bottom:170px;width:100%;height:230px}.hero .wrap{position:relative;z-index:1}
+.hero .sub{color:rgba(255,255,255,.88)}.hero .stamp{color:rgba(255,255,255,.78)}.hero .tiles{margin-top:128px;color:var(--text)}
+.hero .tile{box-shadow:0 10px 34px rgba(0,0,0,.13);display:flex;flex-direction:column}
+.spark{height:36px;width:122px;margin-top:auto;padding-top:0}.tile .spark{margin-top:14px}.spark polyline{fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.spark .ref{stroke:var(--s-muted);stroke-width:1.5}.spark circle{fill:var(--s1);stroke:#fff;stroke-width:2}
+.hundred{background:var(--wash);border-radius:20px;padding:28px;margin-top:32px}.strip{display:flex;gap:2px;height:28px;margin:16px 0 14px}.strip i{border-radius:4px}
+.hundred ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 24px;font-size:.95rem}.hundred li{display:flex;align-items:baseline}.hundred li i{flex:none;display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}.hundred li b{font-weight:650;flex:none;display:inline-block;min-width:34px}
+h1{font-size:clamp(2.3rem,5.6vw,3.9rem);line-height:1.05;letter-spacing:-.025em;font-weight:650}
+.sub{font-size:clamp(1.05rem,2vw,1.28rem);color:var(--text2);max-width:660px;margin-top:16px;line-height:1.45}
+.stamp{margin-top:14px;font-size:.88rem;color:var(--text2)}
+section{padding:60px 0;border-top:1px solid var(--rule)}header+section{border-top:0}
+h2{font-size:clamp(1.65rem,3.3vw,2.35rem);letter-spacing:-.02em;line-height:1.15;font-weight:650}
+h2+p{color:var(--text2);max-width:680px;margin-top:10px;font-size:1.05rem}
+h3{font-size:1.14rem;letter-spacing:-.01em;line-height:1.3;font-weight:650}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.tile{background:#fff;border-radius:16px;padding:20px 20px 18px}.tile span{display:block;font-size:.86rem;color:var(--text2)}
+.tile b{display:block;font-size:2.1rem;letter-spacing:-.025em;font-weight:650;line-height:1.2;margin:4px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:30px}
+.two ul{list-style:none;margin-top:12px}.two li{padding:12px 0;border-top:1px solid var(--rule)}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 40px;margin-top:36px}.wide{grid-column:1/-1}
+figure{min-width:0}figure .d{color:var(--text2);font-size:.92rem;margin:3px 0 12px}
+.plot{width:100%;min-height:120px}.plot svg{display:block;max-width:100%}
+.lg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.84rem;color:var(--text2);margin-bottom:6px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}.lg i.ln{height:3px;width:16px;vertical-align:4px}
+.tk{font-size:11.5px;fill:var(--text2);font-variant-numeric:tabular-nums}.lb{font-size:12.5px;font-weight:650;fill:var(--text)}.lb2{font-size:11.5px;fill:var(--text2)}.rw{font-size:12.5px;fill:var(--text)}
+.grid{stroke:#ececef}.axis{stroke:#c9c9cf}.ref{stroke:#5f5f65;stroke-width:1.5;stroke-dasharray:6 4}.cross{stroke:#8a8a92}
+.mk.on{filter:brightness(1.12)}rect:focus,rect:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.means{border-left:3px solid var(--s1);padding:2px 0 2px 14px;margin-top:12px;font-size:.95rem}
+.src{font-size:.8rem;color:var(--text2);margin-top:10px}
+details{margin-top:8px;font-size:.86rem}summary{cursor:pointer;color:var(--accent)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:10px;font-size:.88rem}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;vertical-align:top}
+th:first-child,td:first-child{text-align:left;padding-left:0}th{font-weight:600;color:var(--text2);font-size:.8rem}td.l,th.l{text-align:left}
+td small{color:var(--text2);font-size:.76rem;white-space:nowrap}
+button{font:inherit;font-size:.82rem;border:1px solid var(--rule);background:#fff;color:var(--text);border-radius:980px;padding:5px 13px;cursor:pointer;margin-top:10px}button:hover{border-color:var(--accent);color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}button:disabled:hover{border-color:var(--rule);color:var(--text)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}.fact{background:var(--wash);border-radius:14px;padding:18px}.fact p{font-size:.95rem}
+.alt{background:var(--wash)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}.card{background:#fff;border-radius:16px;padding:24px;border:1px solid var(--rule)}.card p{color:var(--text2);margin-top:8px;font-size:.96rem}.card ul{margin:12px 0 0 18px;font-size:.94rem}.card li{margin:5px 0}
+.steps{margin-top:26px}.step{display:grid;grid-template-columns:150px 1fr 260px;gap:28px;padding:22px 0;border-top:1px solid var(--rule)}.step b{font-weight:650}.step .need{font-size:.9rem;color:var(--text2)}
+footer{padding:36px 0 56px;border-top:1px solid var(--rule);font-size:.86rem;color:var(--text2)}footer p{max-width:760px;margin-bottom:8px}
+.tip{position:fixed;z-index:20;background:#1d1d1f;color:#fff;border-radius:10px;padding:9px 12px;font-size:12.5px;pointer-events:none;box-shadow:0 6px 22px rgba(0,0,0,.2);max-width:260px}
+.tip-t{color:#c4c4ca;margin-bottom:3px}.tip-r{display:flex;gap:7px;align-items:center}.tip-r i{width:12px;height:3px;border-radius:2px;flex:none}.tip-r span{color:#c4c4ca}
+figure[id]{scroll-margin-top:80px;border-radius:10px;transition:box-shadow .5s}.flash{box-shadow:0 0 0 10px var(--wash),0 0 0 13px var(--s1)}[hidden]{display:none!important}
+@media(max-width:820px){.tiles{grid-template-columns:1fr 1fr}.two,.charts,.facts,.cards{grid-template-columns:minmax(0,1fr)}.two{gap:28px}.hundred ul{grid-template-columns:1fr 1fr}.hundred{padding:20px}.hero .tiles{margin-top:72px}.step{grid-template-columns:1fr;gap:6px}header{padding:42px 0 34px}section{padding:44px 0}.tile b{font-size:1.65rem}.tile{padding:16px}}
+@media print{nav,button,.notice a{display:none}section{padding:22px 0;break-inside:auto}figure{break-inside:avoid}}
+:root{--deep:#0c3a35;--mid:#17564e;--glow:#e9b872;--accent:#00695e;--wash:#eef5f3;--s1:#00897b;--s2:#e0692b;--s3:#6a4ce2;--s4:#e8a200;--s5:#d9508c;}
+body{background:var(--wash)}.top{background:var(--deep);color:#fff;padding:20px 0}.top .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.top h1{font-size:1.3rem;letter-spacing:-.01em;margin-right:auto}.top label{font-size:.85rem}
+.wrap{max-width:1280px}.desk{display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px;padding-top:26px;padding-bottom:60px;align-items:start}.panel{background:#fff;border-radius:16px;padding:22px;margin-bottom:16px}.panel h2{font-size:1.05rem;letter-spacing:0;margin-bottom:10px}
+.drop{border:2px dashed var(--rule);border-radius:14px;padding:24px 16px;text-align:center;cursor:pointer;display:block;font-size:.95rem}.drop:hover,.drop.over,.drop:focus-within{border-color:var(--accent);background:var(--wash)}.drop input{position:absolute;opacity:0;width:1px;height:1px}.drop b{display:block}
+.small{font-size:.84rem;color:var(--text2);margin-top:10px}.f{display:block;margin-top:12px;font-size:.84rem;font-weight:600}.f input,.f select,.f textarea,.top select{display:block;width:100%;font:inherit;font-weight:400;font-size:.92rem;padding:8px 10px;border:1px solid var(--rule);border-radius:9px;margin-top:4px;background:#fff;color:var(--text)}.top select{width:auto;display:inline-block;margin:0 0 0 6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checks{list-style:none;font-size:.9rem}.checks li{padding:7px 0 7px 26px;position:relative;border-top:1px solid var(--rule)}.checks li::before{content:"✓";position:absolute;left:4px;color:#0a7a2f;font-weight:700}.checks li.bad::before{content:"!";color:#b3261e}
+.ms label{display:flex;gap:8px;align-items:center;font-size:.92rem;font-weight:400;margin-top:6px}.go{background:var(--accent);color:#fff;border-color:var(--accent);font-size:.98rem;padding:10px 22px;font-weight:600}.go:hover{color:#fff;filter:brightness(1.1)}.go:disabled{opacity:.45;cursor:not-allowed}
+.err{color:#b3261e;font-size:.92rem;margin-top:12px}.view{position:sticky;top:16px;padding:30px}.empty{color:var(--text2);text-align:center;padding:90px 20px}.saved{background:var(--wash);border-radius:12px;padding:14px;margin-top:14px;font-size:.9rem}.saved code{display:block;margin-top:8px;font-size:.82rem;word-break:break-all;background:#fff;padding:8px;border-radius:8px}
+.live{list-style:none;font-size:.92rem}.live li{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--rule)}.live button{margin:0;flex:none}.top a{color:#fff;font-size:.9rem}.err:empty{display:none}
+[hidden]{display:none!important}@media(max-width:820px){.desk{grid-template-columns:minmax(0,1fr)}.view{position:static}}
+</style></head><body>
+<div class="top"><div class="wrap"><h1>Thatcher portal demo</h1><a href="index.html" target="portal">Open the portal</a><label>Look <select id="theme"></select></label></div></div>
+<div class="notice"><div class="wrap">Live demo by Alt30. This is not an official Town of Thatcher website.</div></div><main class="wrap desk"><div>
+<section class="panel" id="p0" style="border:0" hidden><h2>Added to the portal</h2><ul class="live" id="live"></ul><button type="button" id="undo">Undo last change</button> <button type="button" id="reset">Start over</button></section>
+<section class="panel" style="border:0"><h2>1. Choose a file</h2>
+<label class="f" style="margin-top:0">What is this file for?<select id="which"></select></label>
+<label class="drop" id="drop" style="margin-top:14px"><input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx"><b>Drop a spreadsheet here</b>or click to choose an Excel or CSV file</label>
+<div id="examples"></div><p class="small" id="note">The file is read on this computer and is not uploaded. Only the finished totals are saved.</p><p class="err" id="err" role="alert"></p></section>
+<section class="panel" id="p2" style="border:0" hidden><h2>2. Check what we found</h2><ul class="checks" id="checks"></ul></section>
+<section class="panel" id="p3" style="border:0" hidden><h2>3. Shape the report</h2>
+<div class="row"><label class="f">Show by<select id="group"></select></label><label class="f" id="byL">Time period<select id="by"><option value="month">Month</option><option value="year">Calendar year</option><option value="fiscal">Fiscal year (July)</option></select></label></div>
+<fieldset class="ms" style="border:0;margin-top:12px"><legend style="font-size:.84rem;font-weight:600">Add up</legend><div id="measures"></div></fieldset>
+<label class="f">Numbers are<select id="unit"><option value="usd">Dollars</option><option value="int">Counts or amounts</option><option value="pct">Percentages</option></select></label>
+<div class="row"><label class="f">Split by<select id="split"></select></label><label class="f">Chart<select id="chart"></select></label></div>
+<label class="f">Title: say what the chart shows<input id="title" maxlength="90"></label><label class="f">Description<input id="desc" maxlength="140"></label>
+<label class="f">What it means (optional)<textarea id="means" rows="3" maxlength="400"></textarea></label><label class="f">Source<input id="source" maxlength="140"></label><label class="f">Data through<input id="asof" maxlength="40" placeholder="For example, November 2026"></label>
+<div class="row"><label class="f">Section<select id="section"></select></label><label class="f">Width<select id="wide"><option value="">Half</option><option value="1">Full</option></select></label></div>
+<label id="okL" class="f" style="display:flex;gap:8px;align-items:flex-start" hidden><input type="checkbox" id="ok" style="width:auto;margin:3px 0 0">I read the title, description and explanation again, and they match the new figures.</label>
+<div style="margin-top:18px"><button class="go" id="save" type="button">Save report</button></div><div id="saved" class="saved" hidden></div></section>
+</div><section class="panel view" style="border:0"><div id="view"><p class="empty">Your report will appear here in the Thatcher style.</p></div></section></main>
+<script type="application/json" id="boot">{"town": "Thatcher", "slug": "thatcher", "theme": "valley", "themes": {"valley": {"label": "Valley green", "deep": "#0c3a35", "mid": "#17564e", "glow": "#e9b872", "accent": "#00695e", "wash": "#eef5f3", "series": ["#00897b", "#e0692b", "#6a4ce2", "#e8a200", "#d9508c"]}, "copper": {"label": "Copper", "deep": "#3b1d12", "mid": "#6d3620", "glow": "#f0b27a", "accent": "#a34413", "wash": "#faf3ee", "series": ["#c2571f", "#257de0", "#e8a200", "#6a4ce2", "#00a383"]}, "sky": {"label": "Sky blue", "deep": "#0c2444", "mid": "#1b4474", "glow": "#f2c078", "accent": "#0b62c4", "wash": "#f0f5fb", "series": ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"]}}, "places": {"finances": "Finances", "housing": "Housing and growth", "jobs": "Jobs and pay", "people": "People", "more": "More from the Town"}, "reports": [], "examples": [{"name": "Shared revenue to October", "text": "Month,Source,Amount\n2025-07,State income tax sharing,91399.75\n2025-07,State sales tax sharing,79092.44\n2025-07,Vehicle license tax,35570.92\n2025-08,State income tax sharing,91399.75\n2025-08,State sales tax sharing,77677.34\n2025-08,Vehicle license tax,39003.18\n2025-09,State income tax sharing,91399.75\n2025-09,State sales tax sharing,53637.06\n2025-09,Vehicle license tax,34564.20\n2025-10,State income tax sharing,91399.75\n2025-10,State sales tax sharing,83328.07\n2025-10,Vehicle license tax,35625.11\n2025-11,State income tax sharing,91399.75\n2025-11,State sales tax sharing,74788.97\n2025-11,Vehicle license tax,33719.70\n2025-12,State income tax sharing,91399.84\n2025-12,State sales tax sharing,51290.73\n2025-12,Vehicle license tax,31070.52\n2026-01,State income tax sharing,91399.75\n2026-01,State sales tax sharing,93441.57\n2026-01,Vehicle license tax,31439.43\n2026-02,State income tax sharing,91399.75\n2026-02,State sales tax sharing,65707.44\n2026-02,Vehicle license tax,32633.47\n2026-03,State income tax sharing,91399.75\n2026-03,State sales tax sharing,68359.87\n2026-03,Vehicle license tax,35966.43\n2026-04,State income tax sharing,91399.75\n2026-04,State sales tax sharing,90397.79\n2026-04,Vehicle license tax,45904.00\n2026-05,State income tax sharing,91399.75\n2026-05,State sales tax sharing,75944.29\n2026-05,Vehicle license tax,38669.95\n2026-06,State income tax sharing,90438.21\n2026-06,State sales tax sharing,54490.62\n2026-06,Vehicle license tax,38398.40\n2026-07,State income tax sharing,99492.58\n2026-07,State sales tax sharing,97265.33\n2026-07,Vehicle license tax,42512.73\n2026-08,State income tax sharing,99492.58\n2026-08,State sales tax sharing,72938.27\n2026-08,Vehicle license tax,40453.11\n2026-09,State income tax sharing,99492.58\n2026-09,State sales tax sharing,71269.46\n2026-09,Vehicle license tax,42295.65\n2026-10,State income tax sharing,99492.58\n2026-10,State sales tax sharing,72517.73\n2026-10,Vehicle license tax,38758.51\n", "preset": {"title": "State shared revenue, month by month", "desc": "Money the State collects and shares with the Town", "means": "Income tax sharing is set once a year, so most of the month-to-month change comes from sales tax.", "source": "Town of Thatcher monthly financial statements, unaudited", "section": "finances", "wide": "1"}, "updates": null}, {"name": "Next month: November added", "text": "Month,Source,Amount\n2025-07,State income tax sharing,91399.75\n2025-07,State sales tax sharing,79092.44\n2025-07,Vehicle license tax,35570.92\n2025-08,State income tax sharing,91399.75\n2025-08,State sales tax sharing,77677.34\n2025-08,Vehicle license tax,39003.18\n2025-09,State income tax sharing,91399.75\n2025-09,State sales tax sharing,53637.06\n2025-09,Vehicle license tax,34564.20\n2025-10,State income tax sharing,91399.75\n2025-10,State sales tax sharing,83328.07\n2025-10,Vehicle license tax,35625.11\n2025-11,State income tax sharing,91399.75\n2025-11,State sales tax sharing,74788.97\n2025-11,Vehicle license tax,33719.70\n2025-12,State income tax sharing,91399.84\n2025-12,State sales tax sharing,51290.73\n2025-12,Vehicle license tax,31070.52\n2026-01,State income tax sharing,91399.75\n2026-01,State sales tax sharing,93441.57\n2026-01,Vehicle license tax,31439.43\n2026-02,State income tax sharing,91399.75\n2026-02,State sales tax sharing,65707.44\n2026-02,Vehicle license tax,32633.47\n2026-03,State income tax sharing,91399.75\n2026-03,State sales tax sharing,68359.87\n2026-03,Vehicle license tax,35966.43\n2026-04,State income tax sharing,91399.75\n2026-04,State sales tax sharing,90397.79\n2026-04,Vehicle license tax,45904.00\n2026-05,State income tax sharing,91399.75\n2026-05,State sales tax sharing,75944.29\n2026-05,Vehicle license tax,38669.95\n2026-06,State income tax sharing,90438.21\n2026-06,State sales tax sharing,54490.62\n2026-06,Vehicle license tax,38398.40\n2026-07,State income tax sharing,99492.58\n2026-07,State sales tax sharing,97265.33\n2026-07,Vehicle license tax,42512.73\n2026-08,State income tax sharing,99492.58\n2026-08,State sales tax sharing,72938.27\n2026-08,Vehicle license tax,40453.11\n2026-09,State income tax sharing,99492.58\n2026-09,State sales tax sharing,71269.46\n2026-09,Vehicle license tax,42295.65\n2026-10,State income tax sharing,99492.58\n2026-10,State sales tax sharing,72517.73\n2026-10,Vehicle license tax,38758.51\n2026-11,State income tax sharing,99492.58\n2026-11,State sales tax sharing,65302.42\n2026-11,Vehicle license tax,33994.41\n", "preset": {"title": "State shared revenue, month by month", "desc": "Money the State collects and shares with the Town", "means": "Income tax sharing is set once a year, so most of the month-to-month change comes from sales tax.", "source": "Town of Thatcher monthly financial statements, unaudited", "section": "finances", "wide": "1"}, "updates": "state-shared-revenue-month-by-month"}, {"name": "Department budgets", "text": "Department,2025-26 budget,2026-27 budget\nPolice,3062609.61,3189930.34\nStreets,2076706.08,2283379.83\nParks and recreation,1181071.20,1454587.60\nFire,334860.00,693520.00\nAdministration,577383.70,645955.50\nCommunity development,584005.39,588055.92\nTown court,575224.03,566360.30\nVehicle and equipment shop,438872.49,445457.37\nMayor and council,387066.10,377529.60\n", "preset": {"title": "Fire and parks have the largest budget increases", "desc": "Adopted general fund budgets by department", "means": "Fire goes from $334,860 to $693,520, and parks and recreation from $1.18 million to $1.45 million. A budget is a plan, not what was spent.", "source": "Town of Thatcher final budget, 2026-27", "asof": "fiscal year 2026-27", "section": "finances", "wide": "1"}, "updates": null}, {"name": "Permit list with names (made up)", "text": "Practice permit list (made up for this demo)\nPermit,Issued,Type,Owner Name,Site Address,Phone,Valuation\nP-001,7/2/2026,New house,Sample Owner 1,101 Example St,928-555-0101,\"$295,500\"\nP-002,7/2/2026,Addition,Sample Owner 2,102 Example St,928-555-0102,\"$48,500\"\nP-003,7/3/2026,New house,Sample Owner 3,103 Example St,928-555-0103,\"$294,000\"\nP-004,7/4/2026,New house,Sample Owner 4,104 Example St,928-555-0104,\"$312,000\"\nP-005,7/5/2026,New house,Sample Owner 5,105 Example St,928-555-0105,\"$268,500\"\nP-006,7/7/2026,Addition,Sample Owner 6,106 Example St,928-555-0106,\"$25,500\"\nP-007,7/11/2026,Addition,Sample Owner 7,107 Example St,928-555-0107,\"$68,500\"\nP-008,7/12/2026,New house,Sample Owner 8,108 Example St,928-555-0108,\"$268,000\"\nP-009,7/13/2026,New house,Sample Owner 9,109 Example St,928-555-0109,\"$349,500\"\nP-010,7/17/2026,New house,Sample Owner 10,110 Example St,928-555-0110,\"$293,500\"\nP-011,7/18/2026,New house,Sample Owner 11,111 Example St,928-555-0111,\"$255,000\"\nP-012,7/19/2026,Addition,Sample Owner 12,112 Example St,928-555-0112,\"$89,500\"\nP-013,7/21/2026,Solar,Sample Owner 13,113 Example St,928-555-0113,\"$14,500\"\nP-014,7/27/2026,New house,Sample Owner 14,114 Example St,928-555-0114,\"$313,000\"\nP-015,8/2/2026,Addition,Sample Owner 15,115 Example St,928-555-0115,\"$86,000\"\nP-016,8/3/2026,Addition,Sample Owner 16,116 Example St,928-555-0116,\"$58,000\"\nP-017,8/4/2026,Addition,Sample Owner 17,117 Example St,928-555-0117,\"$76,000\"\nP-018,8/7/2026,Addition,Sample Owner 18,118 Example St,928-555-0118,\"$49,500\"\nP-019,8/7/2026,Solar,Sample Owner 19,119 Example St,928-555-0119,\"$31,000\"\nP-020,8/12/2026,Solar,Sample Owner 20,120 Example St,928-555-0120,\"$11,500\"\nP-021,8/18/2026,Addition,Sample Owner 21,121 Example St,928-555-0121,\"$85,000\"\nP-022,8/19/2026,Addition,Sample Owner 22,122 Example St,928-555-0122,\"$61,500\"\nP-023,8/20/2026,Solar,Sample Owner 23,123 Example St,928-555-0123,\"$18,000\"\nP-024,8/21/2026,Addition,Sample Owner 24,124 Example St,928-555-0124,\"$27,000\"\nP-025,8/23/2026,New house,Sample Owner 25,125 Example St,928-555-0125,\"$293,500\"\nP-026,9/2/2026,Solar,Sample Owner 26,126 Example St,928-555-0126,\"$19,000\"\nP-027,9/3/2026,New house,Sample Owner 27,127 Example St,928-555-0127,\"$284,500\"\nP-028,9/5/2026,Addition,Sample Owner 28,128 Example St,928-555-0128,\"$76,000\"\nP-029,9/6/2026,New house,Sample Owner 29,129 Example St,928-555-0129,\"$251,500\"\nP-030,9/11/2026,Commercial,Sample Owner 30,130 Example St,928-555-0130,\"$302,500\"\nP-031,9/14/2026,Solar,Sample Owner 31,131 Example St,928-555-0131,\"$11,000\"\nP-032,9/16/2026,New house,Sample Owner 32,132 Example St,928-555-0132,\"$329,500\"\nP-033,9/18/2026,New house,Sample Owner 33,133 Example St,928-555-0133,\"$313,500\"\nP-034,9/19/2026,Commercial,Sample Owner 34,134 Example St,928-555-0134,\"$480,500\"\nP-035,9/22/2026,Addition,Sample Owner 35,135 Example St,928-555-0135,\"$67,000\"\nP-036,9/25/2026,Solar,Sample Owner 36,136 Example St,928-555-0136,\"$20,000\"\nP-037,9/25/2026,New house,Sample Owner 37,137 Example St,928-555-0137,\"$299,000\"\nP-038,9/26/2026,New house,Sample Owner 38,138 Example St,928-555-0138,\"$318,000\"\nP-039,10/2/2026,Addition,Sample Owner 39,139 Example St,928-555-0139,\"$81,500\"\nP-040,10/4/2026,New house,Sample Owner 40,140 Example St,928-555-0140,\"$297,000\"\nP-041,10/5/2026,Addition,Sample Owner 41,141 Example St,928-555-0141,\"$53,500\"\nP-042,10/7/2026,Solar,Sample Owner 42,142 Example St,928-555-0142,\"$22,500\"\nP-043,10/8/2026,Solar,Sample Owner 43,143 Example St,928-555-0143,\"$17,500\"\nP-044,10/10/2026,Solar,Sample Owner 44,144 Example St,928-555-0144,\"$20,000\"\nP-045,10/16/2026,Solar,Sample Owner 45,145 Example St,928-555-0145,\"$21,000\"\nP-046,10/24/2026,Commercial,Sample Owner 46,146 Example St,928-555-0146,\"$137,000\"\nP-047,10/25/2026,New house,Sample Owner 47,147 Example St,928-555-0147,\"$259,000\"\nP-048,11/1/2026,Addition,Sample Owner 48,148 Example St,928-555-0148,\"$65,000\"\nP-049,11/1/2026,Addition,Sample Owner 49,149 Example St,928-555-0149,\"$58,500\"\nP-050,11/5/2026,Commercial,Sample Owner 50,150 Example St,928-555-0150,\"$413,500\"\nP-051,11/6/2026,Solar,Sample Owner 51,151 Example St,928-555-0151,\"$28,500\"\nP-052,11/8/2026,Solar,Sample Owner 52,152 Example St,928-555-0152,\"$10,500\"\nP-053,11/8/2026,Addition,Sample Owner 53,153 Example St,928-555-0153,\"$89,500\"\nP-054,11/9/2026,Addition,Sample Owner 54,154 Example St,928-555-0154,\"$69,000\"\nP-055,11/10/2026,Addition,Sample Owner 55,155 Example St,928-555-0155,\"$79,500\"\nP-056,11/16/2026,Addition,Sample Owner 56,156 Example St,928-555-0156,\"$25,500\"\nP-057,11/19/2026,New house,Sample Owner 57,157 Example St,928-555-0157,\"$266,500\"\nP-058,11/22/2026,Addition,Sample Owner 58,158 Example St,928-555-0158,\"$32,000\"\nP-059,11/27/2026,New house,Sample Owner 59,159 Example St,928-555-0159,\"$246,500\"\nTotal,,,,,,\"$8,758,000\"\n", "preset": {"title": "Practice data: permit value by type", "desc": "Made-up figures that show how a permit list becomes a chart", "means": "", "source": "Made-up practice file, not Town records", "section": "housing", "wide": ""}, "updates": null}], "demo": true}</script><script>/* Small SVG charts for the town portal. Each figure carries its data in a JSON script tag. */
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const short = (v) => (v >= 1e6 ? +(v / 1e6).toFixed(v < 1e7 ? 2 : 1) + "M" : v >= 1e4 ? Math.round(v / 1e3) + "K" : +v.toFixed(1) === Math.round(v) ? Math.round(v).toLocaleString("en-US") : v.toFixed(1));
+  const fmts = {
+    usd: (v) => "$" + Math.round(v).toLocaleString("en-US"),
+    usdM: (v) => "$" + (v / 1e6).toFixed(2) + "M",
+    usdM1: (v) => (v === 0 ? "$0" : "$" + +(v / 1e6).toFixed(1) + "M"),
+    usdM1f: (v) => "$" + (v / 1e6).toFixed(1) + "M",
+    usdA: (v) => (v < 0 ? "-" : "") + "$" + short(Math.abs(v)),
+    intA: (v) => (v < 0 ? "-" : "") + short(Math.abs(v)),
+    int: (v) => Math.round(v).toLocaleString("en-US"),
+    pct: (v) => v.toFixed(1) + "%",
+    pct0: (v) => +v.toFixed(1) + "%",
+  };
+  const el = (tag, attrs, parent, text) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+  const tip = document.createElement("div");
+  tip.className = "tip";
+  tip.hidden = true;
+  document.body.appendChild(tip);
+  function showTip(x, y, title, rows) {
+    tip.replaceChildren();
+    const t = document.createElement("div");
+    t.className = "tip-t";
+    t.textContent = title;
+    tip.appendChild(t);
+    rows.forEach((r) => {
+      const d = document.createElement("div");
+      d.className = "tip-r";
+      const k = document.createElement("i");
+      k.style.background = r.color;
+      const v = document.createElement("b");
+      v.textContent = r.value;
+      const s = document.createElement("span");
+      s.textContent = r.name;
+      d.append(k, v, s);
+      tip.appendChild(d);
+    });
+    tip.hidden = false;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, x + 14)) + "px";
+    tip.style.top = Math.max(8, y - h - 12) + "px";
+  }
+  const hideTip = () => (tip.hidden = true);
+  function ticks(lo, hi, n) {
+    const raw = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw);
+    const out = [];
+    for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-6; v += step) out.push(v);
+    return out;
+  }
+  function frame(box, d, h, pad, label) {
+    const w = Math.max(280, box.clientWidth);
+    const svg = el("svg", { viewBox: `0 0 ${w} ${h}`, width: w, height: h, role: "img", "aria-label": label });
+    box.replaceChildren(svg);
+    return { svg, w, h, iw: w - pad.l - pad.r, ih: h - pad.t - pad.b };
+  }
+  function yAxis(f, pad, tk, y, fmt) {
+    tk.forEach((v) => {
+      el("line", { x1: pad.l, x2: pad.l + f.iw, y1: y(v), y2: y(v), class: v === tk[0] ? "axis" : "grid" }, f.svg);
+      el("text", { x: pad.l - 8, y: y(v) + 4, class: "tk", "text-anchor": "end" }, f.svg, fmt(v));
+    });
+  }
+  const color = (s) => css(s.color === "muted" ? "--s-muted" : "--" + (s.color || "s1"));
+
+  function lines(box, d) {
+    const vals = d.series.flatMap((s) => s.v.filter((v) => v != null)).concat(d.ref ? [d.ref.v] : []);
+    const F = fmts[d.fmt], A = fmts[d.axis || d.fmt], E = fmts[d.end || d.fmt];
+    const lo = d.min != null ? d.min : Math.min(0, ...vals), hi = d.max || Math.max(...vals) * 1.06;
+    const named = d.series.length < 3, pad = { l: 56, r: named ? d.rpad || 118 : 16, t: 18, b: 30 };
+    const f = frame(box, d, 290, pad, d.label);
+    const x = (i) => pad.l + (d.x.length < 2 ? 0 : (i / (d.x.length - 1)) * f.iw);
+    const y = (v) => pad.t + f.ih - ((v - lo) / (hi - lo)) * f.ih;
+    yAxis(f, pad, ticks(lo, hi, 5), y, A);
+    const show = d.xshow || d.x.map((_, i) => i);
+    let last = -99;
+    show.forEach((i) => {
+      if (x(i) - last < 34) return;
+      last = x(i);
+      el("text", { x: x(i), y: f.h - 8, class: "tk", "text-anchor": "middle" }, f.svg, d.xt ? d.xt[i] : d.x[i]);
+    });
+    if (d.ref) {
+      el("line", { x1: pad.l, x2: pad.l + f.iw, y1: y(d.ref.v), y2: y(d.ref.v), class: "ref" }, f.svg);
+      el("text", { x: pad.l + 6, y: y(d.ref.v) - 7, class: "lb2" }, f.svg, d.ref.name + " " + E(d.ref.v));
+    }
+    const ends = [];
+    d.series.forEach((s) => {
+      let path = "", pen = false, end = -1;
+      s.v.forEach((v, i) => {
+        if (v == null) { pen = false; return; }
+        path += (pen ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1);
+        pen = true;
+        end = i;
+      });
+      el("path", { d: path, fill: "none", stroke: color(s), "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, f.svg);
+      el("circle", { cx: x(end), cy: y(s.v[end]), r: 5, fill: color(s), stroke: css("--surface"), "stroke-width": 2 }, f.svg);
+      ends.push({ s, x: x(end), y: y(s.v[end]), v: s.v[end] });
+    });
+    ends.sort((a, b) => a.y - b.y);
+    if (ends.length === 2 && Math.abs(ends[0].x - ends[1].x) < 60 && ends[1].y - ends[0].y < 34) {
+      const mid = (ends[0].y + ends[1].y) / 2;
+      ends[0].ly = mid - 17;
+      ends[1].ly = mid + 17;
+    }
+    if (named) ends.forEach((e) => {
+      if (e.x < pad.l + f.iw - 60) { // ends mid-chart: sit above the line, clear of the other one
+        el("text", { x: e.x, y: e.y - 26, class: "lb", "text-anchor": "end" }, f.svg, E(e.v));
+        el("text", { x: e.x, y: e.y - 12, class: "lb2", "text-anchor": "end" }, f.svg, e.s.name);
+        return;
+      }
+      const ly = e.ly != null ? e.ly : e.y;
+      el("text", { x: e.x + 11, y: ly - 1, class: "lb" }, f.svg, E(e.v));
+      el("text", { x: e.x + 11, y: ly + 13, class: "lb2" }, f.svg, e.s.name);
+    });
+    const cross = el("line", { y1: pad.t, y2: pad.t + f.ih, class: "cross", visibility: "hidden" }, f.svg);
+    const hit = el("rect", { x: pad.l - 10, y: pad.t, width: f.iw + 20, height: f.ih, fill: "transparent", tabindex: 0, "aria-label": d.label + ". Use the arrow keys to read values." }, f.svg);
+    let cur = d.x.length - 1;
+    const at = (i) => {
+      cur = Math.max(0, Math.min(d.x.length - 1, i));
+      cross.setAttribute("x1", x(cur));
+      cross.setAttribute("x2", x(cur));
+      cross.setAttribute("visibility", "visible");
+      const r = f.svg.getBoundingClientRect();
+      showTip(r.left + x(cur), r.top + pad.t + 40, d.x[cur], d.series.map((s) => ({ color: color(s), name: s.name, value: s.v[cur] == null ? "not available" : F(s.v[cur]) })));
+    };
+    hit.addEventListener("pointermove", (e) => at(Math.round(((e.clientX - f.svg.getBoundingClientRect().left - pad.l) / f.iw) * (d.x.length - 1))));
+    const off = () => { cross.setAttribute("visibility", "hidden"); hideTip(); };
+    hit.addEventListener("pointerleave", off);
+    hit.addEventListener("focus", () => at(cur));
+    hit.addEventListener("blur", off);
+    hit.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { at(cur - 1); e.preventDefault(); }
+      if (e.key === "ArrowRight") { at(cur + 1); e.preventDefault(); }
+    });
+  }
+
+  function markHit(node, target, title, rows) {
+    const on = () => {
+      const r = target.getBoundingClientRect();
+      target.classList.add("on");
+      showTip(r.left + r.width / 2, r.top, title, rows);
+    };
+    const off = () => { target.classList.remove("on"); hideTip(); };
+    node.setAttribute("tabindex", 0);
+    node.setAttribute("aria-label", title + ": " + rows.map((r) => r.name + " " + r.value).join(", "));
+    node.addEventListener("pointerenter", on);
+    node.addEventListener("pointerleave", off);
+    node.addEventListener("focus", on);
+    node.addEventListener("blur", off);
+  }
+  const colPath = (x, y, w, h) => {
+    const r = Math.min(4, h, w / 2);
+    return `M${x} ${y + h}V${y + r}Q${x} ${y} ${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h}Z`;
+  };
+
+  function cols(box, d) {
+    const F = fmts[d.fmt], A = fmts[d.axis || d.fmt], E = fmts[d.end || d.fmt];
+    const vals = d.series.flatMap((s) => s.v.filter((v) => v != null));
+    const hi = Math.max(...vals) * 1.12, pad = { l: 56, r: 8, t: 18, b: 30 };
+    const f = frame(box, d, 270, pad, d.label);
+    const y = (v) => pad.t + f.ih - (v / hi) * f.ih, band = f.iw / d.x.length;
+    yAxis(f, pad, ticks(0, hi, 5), y, A);
+    const n = d.series.length, bw = Math.min(24, (band * 0.72 - 2 * (n - 1)) / n), every = Math.ceil((d.xt ? 46 : 34) / band);
+    d.x.forEach((lab, i) => {
+      const x0 = pad.l + band * i + (band - (bw * n + 2 * (n - 1))) / 2;
+      d.series.forEach((s, k) => {
+        if (s.v[i] == null) return;
+        const bx = x0 + k * (bw + 2);
+        const p = el("path", { d: colPath(bx, y(s.v[i]), bw, pad.t + f.ih - y(s.v[i])), fill: color(s), class: "mk" }, f.svg);
+        if ((s.lab || []).includes(i)) el("text", { x: bx + bw / 2, y: y(s.v[i]) - 6, class: "lb", "text-anchor": "middle" }, f.svg, E(s.v[i]));
+        const h = el("rect", { x: bx - 1, y: pad.t, width: bw + 2, height: f.ih, fill: "transparent" }, f.svg);
+        markHit(h, p, lab, [{ color: color(s), name: s.name, value: F(s.v[i]) }]);
+      });
+      if (i % every === (d.x.length - 1) % every) el("text", { x: Math.min(pad.l + band * (i + 0.5), f.w - 22), y: f.h - 8, class: "tk", "text-anchor": "middle" }, f.svg, d.xt ? d.xt[i] : lab);
+    });
+  }
+
+  function bars(box, d) {
+    const F = fmts[d.fmt], E = fmts[d.end || d.fmt], row = 30, w0 = Math.max(280, box.clientWidth);
+    const lw = Math.min(210, w0 * 0.44), pad = { l: lw, r: 64, t: 4, b: 4 };
+    const f = frame(box, d, d.rows.length * row + 8, pad, d.label), hi = Math.max(...d.rows.map((r) => r.v));
+    el("line", { x1: lw, x2: lw, y1: 0, y2: f.h, class: "axis" }, f.svg);
+    d.rows.forEach((r, i) => {
+      const y = pad.t + i * row + 6, w = Math.max(2, (r.v / hi) * f.iw), q = Math.min(4, w / 2);
+      const p = el("path", { d: `M${lw} ${y}H${lw + w - q}Q${lw + w} ${y} ${lw + w} ${y + q}V${y + 18 - q}Q${lw + w} ${y + 18} ${lw + w - q} ${y + 18}H${lw}Z`, fill: css("--s1"), class: "mk" }, f.svg);
+      const t = el("text", { x: lw - 10, y: y + 13, class: "rw", "text-anchor": "end" }, f.svg, r.n);
+      while (t.getComputedTextLength() > lw - 12 && t.textContent.length > 6) t.textContent = t.textContent.replace(/.…?$/, "") + "…";
+      el("text", { x: lw + w + 7, y: y + 13, class: "lb" }, f.svg, E(r.v));
+      const h = el("rect", { x: 0, y: y - 6, width: f.w, height: row, fill: "transparent" }, f.svg);
+      markHit(h, p, r.n, [{ color: css("--s1"), name: r.note || d.unit || "", value: F(r.v) }]);
+    });
+  }
+
+  /** Parts of a whole over time. */
+  function stack(box, d) {
+    const F = fmts[d.fmt], A = fmts[d.axis || d.fmt];
+    const sum = d.x.map((_, i) => d.series.reduce((a, s) => a + (s.v[i] || 0), 0));
+    const hi = Math.max(...sum) * 1.08 || 1, pad = { l: 56, r: 8, t: 18, b: 30 };
+    const f = frame(box, d, 290, pad, d.label), y = (v) => pad.t + f.ih - (v / hi) * f.ih, band = f.iw / d.x.length;
+    yAxis(f, pad, ticks(0, hi, 5), y, A);
+    const bw = Math.min(24, Math.max(3, band * 0.68)), every = Math.ceil(46 / band);
+    d.x.forEach((lab, i) => {
+      const x = pad.l + band * i + (band - bw) / 2, g = el("g", { class: "mk" }, f.svg), live = d.series.filter((s) => s.v[i] > 0);
+      let base = 0;
+      live.forEach((s, k) => {
+        const top = y(base + s.v[i]), h = Math.max(0.5, y(base) - top - (k ? 2 : 0));
+        el("path", { d: k === live.length - 1 ? colPath(x, top, bw, h) : `M${x} ${top}h${bw}v${h}h${-bw}Z`, fill: color(s) }, g);
+        base += s.v[i];
+      });
+      const hit = el("rect", { x: pad.l + band * i, y: pad.t, width: band, height: f.ih, fill: "transparent" }, f.svg);
+      markHit(hit, g, lab, live.length ? [...d.series].reverse().map((s) => ({ color: color(s), name: s.name, value: s.v[i] == null ? "not available" : F(s.v[i]) })).concat([{ color: "transparent", name: "Total", value: F(sum[i]) }]) : [{ color: "transparent", name: "", value: "Not available" }]);
+      if (i % every === (d.x.length - 1) % every) el("text", { x: Math.min(pad.l + band * (i + 0.5), f.w - 22), y: f.h - 8, class: "tk", "text-anchor": "middle" }, f.svg, d.xt ? d.xt[i] : lab);
+    });
+  }
+
+  /** Categories compared on two or three measures. */
+  function gbars(box, d) {
+    const F = fmts[d.fmt], E = fmts[d.end || d.fmt], n = d.series.length, bh = n > 2 ? 11 : 13, row = n * (bh + 2) + 16, w0 = Math.max(280, box.clientWidth);
+    const lw = Math.min(210, w0 * 0.42), pad = { l: lw, r: 64, t: 4, b: 4 };
+    const f = frame(box, d, d.x.length * row + 8, pad, d.label), hi = Math.max(...d.series.flatMap((s) => s.v.map((v) => v || 0))) || 1;
+    el("line", { x1: lw, x2: lw, y1: 0, y2: f.h, class: "axis" }, f.svg);
+    d.x.forEach((name, i) => {
+      const y0 = pad.t + i * row + 8, g = el("g", { class: "mk" }, f.svg);
+      d.series.forEach((s, k) => {
+        const v = s.v[i] || 0, y = y0 + k * (bh + 2), w = Math.max(v ? 2 : 0, (v / hi) * f.iw), q = Math.min(4, w / 2);
+        if (v) el("path", { d: `M${lw} ${y}H${lw + w - q}Q${lw + w} ${y} ${lw + w} ${y + q}V${y + bh - q}Q${lw + w} ${y + bh} ${lw + w - q} ${y + bh}H${lw}Z`, fill: color(s) }, g);
+        if (k === n - 1) el("text", { x: lw + w + 7, y: y + bh - 2, class: "lb" }, f.svg, s.v[i] == null ? "" : E(s.v[i]));
+      });
+      const t = el("text", { x: lw - 10, y: y0 + (n * (bh + 2)) / 2 + 3, class: "rw", "text-anchor": "end" }, f.svg, name);
+      while (t.getComputedTextLength() > lw - 12 && t.textContent.length > 6) t.textContent = t.textContent.replace(/.…?$/, "") + "…";
+      const h = el("rect", { x: 0, y: y0 - 8, width: f.w, height: row, fill: "transparent" }, f.svg);
+      markHit(h, g, name, d.series.map((s) => ({ color: color(s), name: s.name, value: s.v[i] == null ? "not available" : F(s.v[i]) })));
+    });
+  }
+
+  const kinds = { lines, cols, bars, stack, gbars };
+  window.TownCharts = { draw: (box, d) => kinds[d.kind](box, d), fmts };
+  const figs = [...document.querySelectorAll("figure[data-chart]")];
+  const draw = (fig) => {
+    const d = JSON.parse(fig.querySelector("script").textContent);
+    kinds[d.kind](fig.querySelector(".plot"), d);
+  };
+  window.TownCharts.redraw = () => figs.forEach(draw);
+  if (document.fonts) document.fonts.ready.then(() => figs.forEach(draw)); // labels are measured, so draw again in the real font
+  figs.forEach((fig) => {
+    draw(fig);
+    let w = fig.clientWidth;
+    new ResizeObserver(() => { if (Math.abs(fig.clientWidth - w) > 4) { w = fig.clientWidth; draw(fig); } }).observe(fig);
+  });
+
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-csv]");
+    if (!b) return;
+    const t = document.getElementById(b.dataset.csv);
+    const text = [...t.rows].map((r) => [...r.cells].map((c) => '"' + c.textContent.trim().replace(/"/g, '""') + '"').join(",")).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\ufeff" + text], { type: "text/csv" }));
+    a.download = b.dataset.name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+  document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+    const text = b.parentElement.querySelector("p").textContent;
+    try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; }
+    catch { const r = document.createRange(); r.selectNodeContents(b.parentElement.querySelector("p")); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = "Selected, press Ctrl+C"; }
+    setTimeout(() => (b.textContent = "Copy"), 2200);
+  }));
+})();
+</script><script>/* Draws a saved report. Shared by the staff page and the live demo, and kept in step with
+   report_figure() in build.py. All text goes in as text, never as page code. */
+(function () {
+  const T = window.TownCharts;
+  const make = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
+  const PRIVATE = /[^\s@]+@[^\s@]+\.[a-z]{2,}|\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}|\b\d{3}-\d{2}-\d{4}\b/i;
+
+  function spec(r) {
+    const data = r.data, k = r.settings.chart, n = data.series.length, axis = { usd: "usdA", int: "intA", pct: "pct0" }[data.fmt];
+    const series = data.series.map((s, i) => ({ ...s, color: k === "bars" && n === 2 ? ["muted", "s1"][i] : s.name === "All other" ? "muted" : "s" + (i + 1) }));
+    const d = { kind: k, x: data.x, xt: data.xt, fmt: data.fmt, axis, end: axis, series, label: r.title };
+    if (k === "bars" && n === 1) return { ...d, unit: series[0].name, rows: data.x.map((x, i) => ({ n: x, v: series[0].v[i] })).filter((q) => q.v != null) };
+    if (k === "bars") d.kind = "gbars";
+    if (k === "cols") series[0].lab = [data.x.length - 1];
+    if (k === "lines") d.rpad = Math.max(70, Math.min(150, 24 + 7 * Math.max(...series.map((s) => s.name.length))));
+    return d;
+  }
+
+  /** Put the report in a box on the page, then draw its chart. */
+  function show(box, r, slug) {
+    const d = spec(r), fig = make("figure"), plot = make("div", null, "plot"), f = T.fmts[r.data.fmt];
+    fig.append(make("h3", r.title || "Add a title"), make("p", r.desc, "d"));
+    if (d.series.length > 1) {
+      const lg = make("div", null, "lg");
+      d.series.forEach((s) => { const e = make("span"), i = make("i", null, d.kind === "lines" ? "ln" : ""); i.style.background = `var(--${s.color === "muted" ? "s-muted" : s.color})`; e.append(i, s.name); lg.append(e); });
+      fig.append(lg);
+    }
+    fig.append(plot);
+    if (r.means) fig.append(make("p", r.means, "means"));
+    fig.append(make("p", `Source: ${r.source || "add a source"}. Data through ${r.asof || "add a date"}.`, "src"));
+    const det = make("details"), tb = make("table"), hd = tb.insertRow(), sc = make("div", null, "scroll"), id = "r-" + (r.id || "preview"), b = make("button", "Download as a spreadsheet");
+    [r.settings.group, ...r.data.series.map((s) => s.name)].forEach((x) => hd.append(make("th", x)));
+    r.data.x.forEach((x, i) => { const row = tb.insertRow(); [x, ...r.data.series.map((s) => (s.v[i] == null ? "Not available" : f(s.v[i])))].forEach((c) => row.append(make("td", c))); });
+    tb.id = id; b.type = "button"; b.dataset.csv = id; b.dataset.name = `${slug}-${r.id || "report"}.csv`;
+    sc.append(tb); det.append(make("summary", "See the numbers"), sc, b); fig.append(det);
+    if (r.wide) fig.classList.add("wide"); // before drawing, so the chart fills the width
+    box.append(fig);
+    T.draw(plot, d);
+    return fig;
+  }
+  const text = (r) => [r.title, r.desc, r.means, r.source, ...r.data.x, ...r.data.series.map((s) => s.name)].join(" ");
+  window.TownReport = { show, looksPrivate: (r) => PRIVATE.test(text(r)) };
+})();
+</script><script type="application/json" id="demo">{"slug": "thatcher", "theme": "valley", "themes": {"valley": {"label": "Valley green", "deep": "#0c3a35", "mid": "#17564e", "glow": "#e9b872", "accent": "#00695e", "wash": "#eef5f3", "series": ["#00897b", "#e0692b", "#6a4ce2", "#e8a200", "#d9508c"]}, "copper": {"label": "Copper", "deep": "#3b1d12", "mid": "#6d3620", "glow": "#f0b27a", "accent": "#a34413", "wash": "#faf3ee", "series": ["#c2571f", "#257de0", "#e8a200", "#6a4ce2", "#00a383"]}, "sky": {"label": "Sky blue", "deep": "#0c2444", "mid": "#1b4474", "glow": "#f2c078", "accent": "#0b62c4", "wash": "#f0f5fb", "series": ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"]}}, "places": {"finances": "Finances", "housing": "Housing and growth", "jobs": "Jobs and pay", "people": "People", "more": "More from the Town"}, "page": "manage"}</script><script>/* The live demo's portal. What is published is kept in this browser only, so no visitor can
+   change what anyone else sees. Loaded by the manage page and by the demo portal. */
+(function () {
+  const C = JSON.parse(document.getElementById("demo").textContent), KEY = `alt30-demo-${C.slug}-1`;
+  const blank = () => ({ theme: C.theme, reports: [], past: [] });
+  const good = (r) => r && typeof r.id === "string" && r.settings && r.data && Array.isArray(r.data.x) && Array.isArray(r.data.series) && r.data.series.length > 0;
+  let memory = null; // used when the browser does not allow saving
+  function get() {
+    try { const s = { ...blank(), ...JSON.parse(localStorage.getItem(KEY) || "{}") }; if (!C.themes[s.theme]) s.theme = C.theme; s.reports = s.reports.filter(good); return s; }
+    catch { return memory || blank(); }
+  }
+  function set(s) { memory = s; try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch { return false; } }
+  function change(fn) { const s = get(), before = { theme: s.theme, reports: s.reports }; fn(s); s.past = [...s.past, before].slice(-10); return set(s); }
+  window.TownDemo = {
+    get,
+    put: (r) => change((s) => { const i = s.reports.findIndex((q) => q.id === r.id); s.reports = i < 0 ? [...s.reports, r] : s.reports.map((q, k) => (k === i ? r : q)); }),
+    remove: (id) => change((s) => { s.reports = s.reports.filter((r) => r.id !== id); }),
+    look: (t) => change((s) => { s.theme = t; }),
+    undo: () => { const s = get(), p = s.past.pop(); if (p) set({ ...p, past: s.past }); },
+    reset: () => set(blank()),
+    onChange: (fn) => { addEventListener("storage", (e) => { if (e.key === KEY || e.key === null) fn(); }); addEventListener("pageshow", (e) => { if (e.persisted) fn(); }); },
+  };
+  if (C.page !== "portal") return;
+
+  let last = null;
+  function render() {
+    const s = get(), t = C.themes[s.theme], css = document.documentElement.style;
+    ["deep", "mid", "glow", "accent", "wash"].forEach((k) => css.setProperty("--" + k, t[k]));
+    t.series.forEach((c, i) => css.setProperty("--s" + (i + 1), c));
+    window.TownCharts.redraw();
+    document.querySelectorAll(".added").forEach((n) => n.remove());
+    const more = s.reports.some((r) => r.section === "more");
+    document.getElementById("more").hidden = document.getElementById("moreLink").hidden = !more;
+    const list = document.querySelector("#sources tbody");
+    s.reports.forEach((r) => {
+      const fig = window.TownReport.show(document.querySelector(`[data-place="${C.places[r.section] ? r.section : "more"}"]`), r, C.slug);
+      fig.id = "report-" + r.id;
+      fig.classList.add("added");
+      const row = list.insertRow();
+      row.className = "added";
+      [r.title, r.source, r.asof, "When the next file arrives"].forEach((x, i) => { const c = row.insertCell(); c.textContent = x; if (i) c.className = "l"; });
+    });
+    const now = new Map(s.reports.map((r) => [r.id, JSON.stringify(r)]));
+    if (last) { const id = [...now.keys()].find((k) => last.get(k) !== now.get(k)); if (id) reveal("report-" + id); }
+    last = now;
+  }
+  function reveal(id) { const n = document.getElementById(id); if (n) { n.scrollIntoView({ block: "center" }); n.classList.add("flash"); setTimeout(() => n.classList.remove("flash"), 2600); } }
+  render();
+  window.TownDemo.onChange(render);
+  if (document.fonts) document.fonts.ready.then(render);
+  if (location.hash.startsWith("#report-")) reveal(decodeURIComponent(location.hash.slice(1)));
+  let w = innerWidth;
+  addEventListener("resize", () => { if (Math.abs(innerWidth - w) > 4) { w = innerWidth; render(); } });
+})();
+</script><script>/* Turns a spreadsheet export into a report. Used by the staff page (studio.html) and by
+   test_ingest.mjs. Nothing here sends data anywhere: files are read in the browser. */
+(function (root) {
+  const MON = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const pad2 = (n) => String(n).padStart(2, "0");
+
+  // ---------- reading files ----------
+  function parseCSV(text) {
+    text = text.replace(/^\ufeff/, "");
+    const first = text.slice(0, text.indexOf("\n") < 0 ? text.length : text.indexOf("\n"));
+    const sep = [",", "\t", ";"].sort((a, b) => first.split(b).length - first.split(a).length)[0];
+    const rows = [];
+    let row = [], cell = "", q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) {
+        if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+        else if (c === '"') q = false;
+        else cell += c;
+      } else if (c === '"') q = true;
+      else if (c === sep) { row.push(cell); cell = ""; }
+      else if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+      else if (c !== "\r") cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+
+  async function unzip(buf) {
+    const v = new DataView(buf), b = new Uint8Array(buf), files = {};
+    let e = buf.byteLength - 22;
+    while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+    if (e < 0) throw new Error("This does not look like an Excel file.");
+    let p = v.getUint32(e + 16, true);
+    for (let n = v.getUint16(e + 10, true); n > 0; n--) {
+      const method = v.getUint16(p + 10, true), size = v.getUint32(p + 20, true);
+      const nl = v.getUint16(p + 28, true), xl = v.getUint16(p + 30, true), cl = v.getUint16(p + 32, true), at = v.getUint32(p + 42, true);
+      const name = new TextDecoder().decode(b.subarray(p + 46, p + 46 + nl));
+      const start = at + 30 + v.getUint16(at + 26, true) + v.getUint16(at + 28, true);
+      const data = b.subarray(start, start + size);
+      files[name] = async () => {
+        if (method === 0) return new TextDecoder().decode(data);
+        return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+      };
+      p += 46 + nl + xl + cl;
+    }
+    return files;
+  }
+  const unxml = (s) => s.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+    .replace(/&#(x?)([0-9a-f]+);/gi, (_, x, n) => String.fromCodePoint(parseInt(n, x ? 16 : 10))).replace(/&amp;/g, "&");
+  const attr = (tag, name) => (tag.match(new RegExp("\\s" + name + '="([^"]*)"')) || [])[1];
+  const serial = (n) => new Date(Math.round((n - 25569) * 864e5)).toISOString().slice(0, 10);
+
+  /** First visible sheet of an .xlsx file as rows of text. */
+  async function readXLSX(buf) {
+    const z = await unzip(buf);
+    if (!z["xl/workbook.xml"]) throw new Error("This does not look like an Excel file.");
+    const book = await z["xl/workbook.xml"](), rels = await z["xl/_rels/workbook.xml.rels"]();
+    const sheet = (book.match(/<sheet\s[^>]*>/g) || []).find((s) => !/hidden/i.test(attr(s, "state") || ""));
+    const rel = (rels.match(/<Relationship\s[^>]*>/g) || []).find((r) => attr(r, "Id") === attr(sheet, "r:id"));
+    const target = attr(rel, "Target").replace(/^\//, "");
+    const xml = await z[target.startsWith("xl/") ? target : "xl/" + target]();
+    const strings = z["xl/sharedStrings.xml"] ? ((await z["xl/sharedStrings.xml"]()).match(/<si>[\s\S]*?<\/si>|<si\/>/g) || []).map((s) => unxml(s.replace(/<rPh[\s\S]*?<\/rPh>/g, ""))) : [];
+    let dateStyle = [];
+    if (z["xl/styles.xml"]) {
+      const st = await z["xl/styles.xml"](), custom = {};
+      (st.match(/<numFmt\s[^>]*>/g) || []).forEach((t) => (custom[attr(t, "numFmtId")] = unxml(attr(t, "formatCode") || "").replace(/"[^"]*"|\[[^\]]*\]|\\./g, "")));
+      const xfs = (st.match(/<cellXfs[\s\S]*?<\/cellXfs>/) || [""])[0].match(/<xf\s[^>]*>/g) || [];
+      dateStyle = xfs.map((x) => { const id = +attr(x, "numFmtId"); return (id >= 14 && id <= 17) || id === 22 || (custom[id] != null && /[yd]/i.test(custom[id])); });
+    }
+    const rows = [];
+    (xml.match(/<row[\s>][\s\S]*?<\/row>/g) || []).forEach((r) => {
+      const out = [];
+      (r.match(/<c\s[^>]*?(?:\/>|>[\s\S]*?<\/c>)/g) || []).forEach((c) => {
+        const open = c.slice(0, c.indexOf(">") + 1), ref = attr(open, "r") || "", type = attr(open, "t");
+        let col = 0;
+        for (const ch of ref.replace(/\d+/g, "")) col = col * 26 + ch.charCodeAt(0) - 64;
+        const raw = (c.match(/<v[^>]*>([\s\S]*?)<\/v>/) || [])[1];
+        let val = type === "s" ? strings[+raw] : type === "inlineStr" ? unxml(c.replace(open, "")) : raw == null ? "" : unxml(raw);
+        if ((!type || type === "n") && raw != null && dateStyle[+attr(open, "s")]) val = serial(+raw);
+        out[(col || out.length + 1) - 1] = val;
+      });
+      rows.push(Array.from(out, (x) => (x == null ? "" : String(x))));
+    });
+    return rows;
+  }
+
+  // ---------- understanding columns ----------
+  function num(s) {
+    s = String(s).trim();
+    if (!/\d/.test(s)) return null;
+    const neg = /^\(.*\)$/.test(s) || /^-/.test(s) || /-$/.test(s);
+    const t = s.replace(/[()$,%\s-]/g, "");
+    return /^\d*\.?\d+(e[+-]?\d+)?$/i.test(t) ? (neg ? -1 : 1) * parseFloat(t) : null;
+  }
+  /** "2026-11-30", "11/30/2026", "Nov 2026", "November 30, 2026" or "2026-11" as {y, m}. */
+  function date(s) {
+    s = String(s).trim();
+    let r;
+    const ok = (y, m) => (m >= 1 && m <= 12 && y >= 1950 && y <= 2100 ? { y, m } : null);
+    const yr = (y) => (y.length === 2 ? 2000 + +y : +y);
+    if ((r = s.match(/^(\d{4})-(\d{1,2})(?:-\d{1,2})?(?:[T ].*)?$/))) return ok(+r[1], +r[2]);
+    if ((r = s.match(/^(\d{1,2})\/\d{1,2}\/(\d{4}|\d{2})(?:\s.*)?$/))) return ok(yr(r[2]), +r[1]);
+    if ((r = s.match(/^(\d{1,2})\/(\d{4})$/))) return ok(+r[2], +r[1]);
+    if ((r = s.match(/^([a-z]{3,9})\.?[\s-]+(?:\d{1,2},?\s+)?(\d{4}|\d{2})$/i))) {
+      const i = MON.indexOf(r[1].slice(0, 3).toLowerCase());
+      if (i >= 0 && MONTHS[i].toLowerCase().startsWith(r[1].toLowerCase())) return ok(yr(r[2]), i + 1);
+    }
+    return null;
+  }
+  const PERSONAL = /\b(first|last|full|owner|customer|applicant|contact|resident|employee|payer|payee|tenant)[\s_-]*name\b|^name$|address|street\s*(no|num)|phone|mobile|e-?mail|\bssn\b|social\s*sec|birth|\bdob\b|licen[sc]e\s*(no|num|#)|account\s*(no|num|#|id)|acct|parcel|\bapn\b|meter\s*(no|num|#|id)|signature/i;
+  const LOOKS = [/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i, /^\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}$/, /^\d{3}-\d{2}-\d{4}$/, /^\d+\s+([nsew]\.?\s+)?[\w\s]+\b(st|ave|rd|dr|ln|blvd|way|ct|street|avenue|road|drive|lane)\b\.?/i];
+
+  function understand(rows) {
+    rows = rows.map((r) => r.map((c) => String(c == null ? "" : c).trim())).filter((r) => r.some((c) => c));
+    const filled = (r) => r.filter((c) => c).length;
+    const wide = Math.max(0, ...rows.map(filled));
+    let hi = rows.findIndex((r, i) => filled(r) >= Math.max(2, Math.ceil(wide * 0.6)) && r.filter((c) => c && num(c) == null && !date(c)).length >= filled(r) * 0.6 && rows[i + 1]);
+    if (hi < 0) throw new Error("We could not find a row of column names. Add one above the data and try again.");
+    const seen = {};
+    const heads = Array.from(rows[hi], (h, i) => { let n = h || "Column " + (i + 1); seen[n] = (seen[n] || 0) + 1; return seen[n] > 1 ? n + " " + seen[n] : n; });
+    let body = rows.slice(hi + 1).map((r) => heads.map((_, i) => r[i] || ""));
+    const totals = body.filter((r) => /^(grand\s+|sub-?)?total\b/i.test(r.find((c) => c) || ""));
+    body = body.filter((r) => !totals.includes(r));
+    const cols = heads.map((name, i) => {
+      const vals = body.map((r) => r[i]).filter((c) => c);
+      const share = (f) => (vals.length ? vals.filter(f).length / vals.length : 0);
+      let type = "text";
+      if (share((c) => date(c)) >= 0.9) type = "date";
+      else if (/\b(fiscal\s*)?year\b/i.test(name) && share((c) => /^(19|20)\d\d(-\d{2,4})?$/.test(c)) >= 0.9) type = "text";
+      else if (share((c) => num(c) != null) >= 0.9) type = "number";
+      const unit = type !== "number" ? "" : vals.some((c) => /%/.test(c)) || /percent|\brate\b|%/i.test(name) ? "pct"
+        : vals.some((c) => /\$/.test(c)) || /amount|revenue|budget|cost|valu|fee|tax|sales|spent|paid|price|actual|\$/i.test(name) ? "usd" : "int";
+      const personal = PERSONAL.test(name) || (type === "text" && share((c) => LOOKS.some((x) => x.test(c))) > 0.3);
+      const bad = type === "number" ? vals.filter((c) => num(c) == null).length : type === "date" ? vals.filter((c) => !date(c)).length : 0;
+      return { name, i, type, unit, personal, bad, blank: body.length - vals.length, distinct: new Set(vals).size, sample: vals[0] || "" };
+    });
+    const notes = [];
+    if (hi > 0) notes.push({ ok: true, text: `Skipped ${hi} title row${hi > 1 ? "s" : ""} above the column names.` });
+    if (totals.length === 1) {
+      const off = cols.filter((c) => c.type === "number" && num(totals[0][c.i]) != null && c.unit !== "pct")
+        .filter((c) => Math.abs(body.reduce((a, r) => a + (num(r[c.i]) || 0), 0) - num(totals[0][c.i])) > 1);
+      notes.push(off.length ? { ok: false, text: `The rows do not add up to the file's own total for: ${off.map((c) => c.name).join(", ")}.` } : { ok: true, text: "The rows add up to the file's own total. The total row is left out of the chart." });
+    } else if (totals.length > 1) notes.push({ ok: false, text: `Left out ${totals.length} total rows. Check that nothing is counted twice.` });
+    const priv = cols.filter((c) => c.personal);
+    if (priv.length) notes.push({ ok: true, text: `Left out columns that may identify a person: ${priv.map((c) => c.name).join(", ")}.` });
+    cols.filter((c) => c.bad).forEach((c) => notes.push({ ok: false, text: `${c.bad} cell${c.bad > 1 ? "s" : ""} in ${c.name} could not be read and will be treated as blank.` }));
+    const dup = body.length - new Set(body.map((r) => r.join("\u0001"))).size;
+    if (dup) notes.push({ ok: false, text: `${dup} row${dup > 1 ? "s are" : " is"} an exact repeat of another row.` });
+    return { cols, body, notes };
+  }
+
+  /** A sensible first guess the person can change. */
+  function suggest(t) {
+    const use = t.cols.filter((c) => !c.personal && c.distinct);
+    const d = use.find((c) => c.type === "date"), text = use.filter((c) => c.type === "text"), nums = use.filter((c) => c.type === "number");
+    const group = d || text.find((c) => c.distinct > 1) || text[0];
+    if (!group) throw new Error("We need a column of dates or names to group by.");
+    const unit = (nums[0] || {}).unit;
+    const measures = nums.filter((c) => c.unit === unit).slice(0, 4).map((c) => c.name);
+    const splitCol = d && measures.length < 2 ? text.find((c) => c.distinct > 1 && c.distinct <= 12) : null;
+    const s = { group: group.name, by: "month", measures, split: splitCol ? splitCol.name : "" };
+    s.unit = unit || "int";
+    s.chart = charts(t, s)[0];
+    return s;
+  }
+  const col = (t, n) => t.cols.find((c) => c.name === n);
+
+  function charts(t, s) {
+    const n = s.split ? 2 : Math.max(1, s.measures.length), timed = (col(t, s.group) || {}).type === "date";
+    const pct = s.measures.some((m) => (s.unit || (col(t, m) || {}).unit) === "pct");
+    if (!timed) return ["bars"];
+    return n > 1 ? (pct ? ["lines"] : ["stack", "lines"]) : ["cols", "lines"];
+  }
+
+  /** Apply the settings to the table. Throws a plain sentence when they cannot give a true chart. */
+  function shape(t, s) {
+    const g = col(t, s.group), split = s.split ? col(t, s.split) : null, ms = s.measures.map((m) => col(t, m));
+    const missing = [s.group, s.split, ...s.measures].filter((n) => n && !col(t, n));
+    if (missing.length) throw new Error(`This file has no column named ${missing.join(" or ")}. It may be a different report, or a column was renamed.`);
+    if ([g, split, ...ms].some((c) => c && c.personal)) throw new Error("That column may identify a person, so it cannot be used.");
+    if (split && ms.length > 1) throw new Error("Choose one number column when splitting by a category.");
+    if (new Set(ms.map((c) => c.unit)).size > 1) throw new Error("Choose number columns that share a unit. Dollars and counts need separate reports.");
+    const timed = g.type === "date", fmt = ms.length ? s.unit || ms[0].unit || "int" : "int";
+    const keyOf = (r) => {
+      const v = r[g.i];
+      if (!v) return null;
+      if (!timed) return v;
+      const d = date(v);
+      if (!d) return null;
+      if (s.by === "year") return String(d.y);
+      if (s.by === "fiscal") return String(d.m >= 7 ? d.y + 1 : d.y);
+      return `${d.y}-${pad2(d.m)}`;
+    };
+    const cell = new Map(), seen = new Map(), names = new Map();
+    let dropped = 0;
+    const add = (k, name, v) => {
+      const id = k + "\u0001" + name;
+      cell.set(id, (cell.get(id) || 0) + v);
+      seen.set(id, (seen.get(id) || 0) + 1);
+      names.set(name, (names.get(name) || 0) + Math.abs(v));
+    };
+    const keys = new Set();
+    t.body.forEach((r) => {
+      const k = keyOf(r);
+      if (k == null) { dropped++; return; }
+      keys.add(k);
+      if (!ms.length) add(k, split ? r[split.i] || "Not stated" : "Count", 1);
+      else ms.forEach((m) => { const v = num(r[m.i]); if (v != null) add(k, split ? r[split.i] || "Not stated" : m.name, v); });
+    });
+    if (!keys.size) throw new Error("There is nothing to chart with these choices.");
+    if (fmt === "pct" && [...seen.values()].some((n) => n > 1)) throw new Error("Percentages cannot be added together. Use a file with one row for each period or category.");
+    let x = [...keys], series = ms.length && !split ? ms.map((m) => m.name) : [...names].sort((a, b) => b[1] - a[1]).map((e) => e[0]);
+    let folded = new Set();
+    if (split && series.length > 5) { folded = new Set(series.slice(4)); series = [...series.slice(0, 4), "All other"]; }
+    if (timed) {
+      x.sort();
+      if (s.by === "month") {
+        const [a, b] = [x[0], x[x.length - 1]].map((k) => k.split("-").map(Number)), all = [];
+        for (let y = a[0], m = a[1]; y < b[0] || (y === b[0] && m <= b[1]); m === 12 ? (y++, (m = 1)) : m++) all.push(`${y}-${pad2(m)}`);
+        x = all;
+      } else {
+        const a = +x[0], b = +x[x.length - 1];
+        x = Array.from({ length: b - a + 1 }, (_, i) => String(a + i));
+      }
+    }
+    const at = (k, n) => {
+      if (n === "All other" && folded.size) { const v = [...folded].map((f) => cell.get(k + "\u0001" + f)).filter((v) => v != null); return v.length ? v.reduce((a, b) => a + b, 0) : ms.length ? null : 0; }
+      const v = cell.get(k + "\u0001" + n);
+      return v == null ? (ms.length ? null : 0) : Math.round(v * 100) / 100; // no rows is a true zero only when counting
+    };
+    if (!timed) {
+      const last = series[series.length - 1];
+      x.sort((p, q) => (at(q, last) || 0) - (at(p, last) || 0));
+      if (series.length > 3) throw new Error("Choose up to three number columns when comparing categories.");
+    }
+    // A long list keeps its largest 14 and adds the rest together, so the total still holds.
+    let rest = [];
+    if (!timed && x.length > 15) {
+      if (fmt === "pct") throw new Error("There are too many categories to show as percentages. Use a file with 15 or fewer.");
+      rest = x.slice(14);
+      x = [...x.slice(0, 14), "All other"];
+      if (x.indexOf("All other") < 14) throw new Error('This file already has a category called "All other". Rename it and try again.');
+    }
+    const label = (k) => (!timed ? k : s.by === "month" ? `${MONTHS[+k.slice(5) - 1]} ${k.slice(0, 4)}` : s.by === "fiscal" ? `${k - 1}-${String(k).slice(2)}` : k);
+    const tick = (k) => (!timed || s.by !== "month" ? label(k) : `${MONTHS[+k.slice(5) - 1].slice(0, 3)} ${k.slice(2, 4)}`);
+    const data = { x: x.map(label), xt: x.map(tick), fmt, series: series.map((n) => ({ name: n, v: x.map((k, i) => {
+      if (!rest.length || i < 14) return at(k, n);
+      const v = rest.map((q) => at(q, n)).filter((q) => q != null);
+      return v.length ? Math.round(v.reduce((a, b) => a + b, 0) * 100) / 100 : null;
+    }) })) };
+    if (s.chart === "stack" && data.series.some((q) => q.v.some((v) => v < 0))) throw new Error("A stacked chart cannot show amounts below zero. Choose lines.");
+    if (["bars", "cols"].includes(s.chart) && data.series.some((q) => q.v.some((v) => v < 0))) throw new Error("This chart cannot show amounts below zero." + (timed ? " Choose lines." : ""));
+    const gaps = timed && ms.length ? x.filter((k) => series.every((n) => at(k, n) == null)).map(label) : [];
+    return { ...data, dropped, gaps, folded: rest.length };
+  }
+
+  /** What a new file would change, so a person can approve it. */
+  function compare(old, now) {
+    const read = (d) => new Map(d.series.flatMap((s) => d.x.map((x, i) => [x + "\u0001" + s.name, s.v[i]])));
+    const a = read(old), b = read(now), changed = [];
+    a.forEach((v, k) => { if (v != null && b.get(k) != null && Math.abs(b.get(k) - v) > 0.005) { const [x, name] = k.split("\u0001"); changed.push({ x, name, from: v, to: b.get(k) }); } });
+    return { added: now.x.filter((x) => !old.x.includes(x)), gone: old.x.filter((x) => !now.x.includes(x)), changed, lost: old.series.map((s) => s.name).filter((n) => !now.series.some((s) => s.name === n)) };
+  }
+
+  root.Ingest = { parseCSV, readXLSX, num, date, understand, suggest, charts, shape, compare };
+})(typeof window === "undefined" ? globalThis : window);
+</script>
+<script>
+(function () {
+  const B = JSON.parse(document.getElementById("boot").textContent), $ = (id) => document.getElementById(id), I = window.Ingest, T = window.TownCharts;
+  let table = null, set = null, data = null, data0 = null, old = null;
+  const opt = (sel, items, val) => { sel.replaceChildren(...items.map(([v, t]) => new Option(t, v))); if (val != null) sel.value = val; };
+  const make = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
+  opt($("theme"), Object.entries(B.themes).map(([k, t]) => [k, t.label]), B.theme);
+  const fillWhich = (val) => opt($("which"), [["", "A new report"], ...B.reports.map((r) => [r.id, "Update: " + r.title])], B.reports.some((r) => r.id === val) ? val : "");
+  fillWhich("");
+  opt($("section"), Object.entries(B.places));
+  if (B.examples.length) {
+    $("examples").append(make("p", B.demo ? "No file handy? Use one of these:" : "Or try one from the Town's public records:", "small"));
+    B.examples.forEach((e) => { const b = make("button", e.name); b.type = "button"; b.style.marginRight = "8px"; b.onclick = () => { if (e.updates) fillWhich(e.updates); else if (B.demo) fillWhich(""); take(I.parseCSV(e.text), e.preset); }; $("examples").append(b); });
+  }
+  const paint = () => {
+    const t = B.themes[$("theme").value], s = document.documentElement.style;
+    ["deep", "mid", "glow", "accent", "wash"].forEach((k) => s.setProperty("--" + k, t[k]));
+    t.series.forEach((c, i) => s.setProperty("--s" + (i + 1), c));
+    if (data) draw();
+  };
+  $("theme").onchange = () => { if (B.demo) { window.TownDemo.look($("theme").value); $("undo").disabled = false; } paint(); };
+  const fail = (m) => { $("err").textContent = m; };
+
+  function take(rows, preset) {
+    fail(""); $("saved").hidden = true; data = null;
+    try {
+      table = I.understand(rows);
+      old = B.reports.find((r) => r.id === $("which").value) || null;
+      set = old ? { ...old.settings } : I.suggest(table);
+      data0 = I.shape(table, set);
+    } catch (e) { table = null; $("p2").hidden = $("p3").hidden = true; $("view").replaceChildren(make("p", "Nothing to show yet.", "empty")); return fail(e.message); }
+    const use = table.cols.filter((c) => !c.personal && c.distinct);
+    opt($("group"), use.filter((c) => c.type !== "number").map((c) => [c.name, c.name]), set.group);
+    $("measures").replaceChildren(...use.filter((c) => c.type === "number").map((c) => { const l = make("label"), i = document.createElement("input"); i.type = "checkbox"; i.value = c.name; i.checked = set.measures.includes(c.name); i.onchange = change; l.append(i, c.name); return l; }), make("p", "Leave these empty to count rows.", "small"));
+    $("by").value = set.by; $("unit").value = set.unit || data0.fmt; $("ok").checked = false; $("okL").hidden = !old;
+    fillSplit(); fillCharts();
+    ["title", "desc", "means", "source"].forEach((k) => ($(k).value = old ? old[k] || "" : ""));
+    $("asof").value = "";
+    if (!old) { $("title").value = guess(); $("desc").value = ""; $("section").value = "finances"; $("wide").value = ""; } else { $("section").value = old.section; $("wide").value = old.wide ? "1" : ""; }
+    $("p2").hidden = $("p3").hidden = false;
+    if (preset && !old) { Object.entries(preset).forEach(([k, x]) => ($(k).value = x)); }
+    redo();
+  }
+  const guess = () => (set.measures.length === 1 ? set.measures[0] : set.measures.length ? set.measures.join(" and ") : "Number of records") + " by " + (set.split || set.group).toLowerCase();
+  function fillSplit() { opt($("split"), [["", "Do not split"], ...table.cols.filter((c) => c.type === "text" && !c.personal && c.distinct > 1 && c.name !== set.group).map((c) => [c.name, c.name])], set.split); }
+  function fillCharts() {
+    const c = I.charts(table, set), n = { bars: "Bars", cols: "Columns", lines: "Lines", stack: "Stacked columns" };
+    if (!c.includes(set.chart)) set.chart = c[0];
+    opt($("chart"), c.map((k) => [k, n[k]]), set.chart);
+    $("byL").hidden = table.cols.find((x) => x.name === set.group).type !== "date";
+  }
+  function change() {
+    const t0 = $("title").value === guess();
+    set = { group: $("group").value, by: $("by").value, unit: $("unit").value, split: $("split").value === $("group").value ? "" : $("split").value, chart: $("chart").value, measures: [...$("measures").querySelectorAll("input:checked")].map((i) => i.value) };
+    fillSplit(); fillCharts();
+    if (t0 && !old) $("title").value = guess();
+    redo();
+  }
+  function redo() {
+    fail(""); $("saved").hidden = true;
+    try { data = I.shape(table, set); } catch (e) { data = null; $("save").disabled = true; return fail(e.message); }
+    if (table.cols.find((c) => c.name === set.group).type === "date") $("asof").value = data.x[data.x.length - 1];
+    const notes = [{ ok: true, text: `Read ${table.body.length.toLocaleString("en-US")} rows and ${table.cols.length} columns.` }, ...table.notes];
+    if (data.dropped) notes.push({ ok: false, text: `${data.dropped} rows have no ${set.group.toLowerCase()} and are not in the chart.` });
+    if (data.folded) notes.push({ ok: true, text: `The smallest ${data.folded} categories are added together as All other.` });
+    if (data.gaps.length) notes.push({ ok: false, text: `No figures for ${data.gaps.slice(0, 4).join(", ")}${data.gaps.length > 4 ? " and others" : ""}. These show as gaps, not zero.` });
+    if (old) {
+      const c = I.compare(old.data, data), f = T.fmts[data.fmt];
+      notes.push({ ok: true, text: c.added.length ? `New: ${c.added.slice(0, 4).join(", ")}${c.added.length > 4 ? ` and ${c.added.length - 4} more` : ""}.` : "No new periods or categories in this file." });
+      if (!c.changed.length) notes.push({ ok: true, text: "No earlier figure changed." });
+      c.changed.slice(0, 5).forEach((x) => notes.push({ ok: false, text: `Changed: ${x.name}, ${x.x}, from ${f(x.from)} to ${f(x.to)}.` }));
+      if (c.changed.length > 5) notes.push({ ok: false, text: `${c.changed.length - 5} more earlier figures changed.` });
+      if (c.gone.length) notes.push({ ok: false, text: `No longer in the file: ${c.gone.slice(0, 5).join(", ")}${c.gone.length > 5 ? " and others" : ""}.` });
+      if (c.lost.length) notes.push({ ok: false, text: `Missing from the file: ${c.lost.join(", ")}.` });
+    }
+    $("checks").replaceChildren(...notes.map((n) => make("li", n.text, n.ok ? "" : "bad")));
+    draw();
+  }
+  const v = (k) => $(k).value.trim();
+  function report() {
+    const id = old ? old.id : v("title").toLowerCase().replace(/[^a-z0-9]+/g, "-").split("-").filter(Boolean).slice(0, 7).join("-").slice(0, 60);
+    return { id, title: v("title"), desc: v("desc"), means: v("means"), source: v("source").replace(/\.$/, ""), asof: v("asof"), section: v("section"), wide: !!v("wide"), settings: set, data: { x: data.x, xt: data.xt, fmt: data.fmt, series: data.series } };
+  }
+  function draw() {
+    $("view").replaceChildren();
+    window.TownReport.show($("view"), report(), B.slug);
+    $("save").disabled = !($("title").value.trim() && $("source").value.trim() && $("asof").value.trim() && (!old || $("ok").checked));
+  }
+  ["group", "by", "split", "chart", "unit"].forEach((k) => ($(k).onchange = change));
+  ["title", "desc", "means", "source", "asof"].forEach((k) => ($(k).oninput = () => data && draw()));
+  $("ok").onchange = () => data && draw();
+  const clear = () => { table = data = null; $("saved").hidden = true; $("p2").hidden = $("p3").hidden = true; fail(""); $("view").replaceChildren(make("p", $("which").value ? "Drop in the newer version of this file. The report keeps its settings." : "Your report will appear here.", "empty")); };
+  $("which").onchange = clear;
+  $("save").onclick = () => {
+    const out = report();
+    if (out.id.length < 3) return fail("Give the report a longer title.");
+    if (window.TownReport.looksPrivate(out)) return fail("This looks like it contains an email, phone or ID number. Take it out before saving.");
+    fail("");
+    if (B.demo) return publish(out);
+    const a = document.createElement("a"), name = `${B.slug}-${out.id}.report.json`;
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" })); a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    $("saved").replaceChildren("Saved to your Downloads folder. To put it in the portal, run:", make("code", `python tools/town_portal/build.py ${B.slug} --add "$HOME\\Downloads\\${name}"`));
+    $("saved").hidden = false;
+  };
+
+  // ---------- live demo: publish straight to the demo portal ----------
+  const D = window.TownDemo;
+  function publish(out) {
+    if (!old && B.reports.some((r) => r.id === out.id)) return fail("A report with this title is already on the portal. Change the title, or choose it under \u201cWhat is this file for?\u201d to update it.");
+    const kept = D.put(out), link = make("a", "See it on the portal");
+    link.href = "index.html#report-" + out.id; link.target = "portal";
+    refresh();
+    $("saved").replaceChildren(old ? "Updated. " : "Published. ", kept ? link : "This browser does not allow saving, so the portal page cannot show it. Try a normal window.");
+    $("saved").hidden = false; $("save").disabled = true;
+  }
+  function refresh() {
+    const s = D.get(), was = $("which").value;
+    B.reports = s.reports;
+    fillWhich(was);
+    $("theme").value = s.theme; paint();
+    $("undo").disabled = !s.past.length;
+    $("live").replaceChildren(...(s.reports.length ? s.reports.map((r) => {
+      const li = make("li"), b = make("button", "Remove");
+      b.type = "button"; b.setAttribute("aria-label", "Remove " + r.title); b.onclick = () => { D.remove(r.id); clear(); refresh(); };
+      li.append(make("span", r.title), b); return li;
+    }) : [make("li", "Nothing added yet. The portal shows the public records it started with.")]));
+  }
+  if (B.demo) {
+    $("p0").hidden = false; $("save").textContent = "Publish to the portal";
+    $("note").textContent = "Your file stays on this computer and is not uploaded. Reports you publish here show only in this browser.";
+    $("undo").onclick = () => { D.undo(); clear(); refresh(); };
+    $("reset").onclick = () => { D.reset(); clear(); refresh(); };
+    D.onChange(refresh); refresh();
+  }
+  const read = async (f) => {
+    try { take(/\.xlsx$/i.test(f.name) ? await I.readXLSX(await f.arrayBuffer()) : I.parseCSV(await f.text())); }
+    catch (e) { fail(/\.xls$/i.test(f.name) ? "This is an older Excel file. Save it as .xlsx or CSV and try again." : e.message || "We could not read that file."); }
+  };
+  $("file").onchange = (e) => { if (e.target.files[0]) read(e.target.files[0]); e.target.value = ""; };
+  const drop = $("drop");
+  ["dragover", "dragenter"].forEach((n) => drop.addEventListener(n, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach((n) => drop.addEventListener(n, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", (e) => { if (e.dataTransfer.files[0]) read(e.dataTransfer.files[0]); });
+  addEventListener("dragover", (e) => e.preventDefault()); addEventListener("drop", (e) => e.preventDefault());
+})();
+</script></body></html>
